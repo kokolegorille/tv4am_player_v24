@@ -1,0 +1,482 @@
+/*  ============================================================================ */
+/*  tv4am-player - IndexV24 (Countries + Functions unified, lot C2.1) */
+/*  ============================================================================ */
+
+.tv4am-index {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  &--empty {
+    color: var(--p-text-muted);
+    font-size: var(--p-text-sm);
+    padding: var(--p-space-4);
+    text-align: center;
+  }
+
+  /*  ---- Head: mode switch ------------------------------------------------ */
+  &__head {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: var(--p-space-3);
+  }
+
+  &__switch {
+    display: inline-flex;
+    background: var(--p-surface-elevated);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-pill);
+    padding: 2px;
+
+    button {
+      background: transparent;
+      border: 0;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: var(--p-text-xs);
+      font-weight: var(--p-weight-medium);
+      color: var(--p-text-muted);
+      cursor: pointer;
+      border-radius: var(--p-radius-pill);
+      transition: background var(--p-duration-fast) var(--p-ease-out),
+                  color var(--p-duration-fast) var(--p-ease-out);
+
+      .cnt {
+        opacity: 0.55;
+        margin-left: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      &.is-active {
+        background: var(--p-surface);
+        color: var(--p-text);
+        font-weight: var(--p-weight-semibold);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      &:hover:not(.is-active) {
+        color: var(--p-text);
+      }
+
+      &:focus-visible {
+        outline: var(--p-focus-width) solid var(--p-focus-ring);
+        outline-offset: var(--p-focus-offset);
+      }
+    }
+  }
+
+  /*  ---- Search bar ------------------------------------------------------- */
+  &__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-2);
+    background: var(--p-surface-elevated);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-md);
+    padding: 10px 12px;
+
+    svg:first-of-type {
+      width: 16px;
+      height: 16px;
+      color: var(--p-text-muted);
+      flex: 0 0 auto;
+    }
+
+    input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: var(--p-text-sm);
+      color: var(--p-text);
+
+      &::placeholder { color: var(--p-text-muted); }
+
+      /*  C2.1.5: hide native search clear button (would duplicate ours). */
+      &::-webkit-search-cancel-button,
+      &::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+      &::-ms-clear,
+      &::-ms-reveal { display: none; width: 0; height: 0; }
+    }
+
+    &:focus-within {
+      border-color: var(--p-accent);
+    }
+  }
+
+  &__search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: var(--p-text-muted);
+    cursor: pointer;
+
+    svg { width: 12px; height: 12px; }
+
+    &:hover {
+      background: var(--p-border);
+      color: var(--p-text);
+    }
+  }
+
+  /*  ---- Meta line (counter + toggle) ------------------------------------- */
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--p-space-2);
+    font-size: var(--p-text-xs);
+    color: var(--p-text-muted);
+    flex-wrap: wrap;
+    gap: var(--p-space-2);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--p-accent);
+    font-family: inherit;
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    cursor: pointer;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      transition: transform var(--p-duration-fast) var(--p-ease-out);
+    }
+
+    &:hover { color: var(--p-accent-hover); }
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  /*  ---- A-Z quick nav ---------------------------------------------------- */
+  &__alpha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 10px;
+    background: var(--p-surface-elevated);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-sm);
+    margin-top: var(--p-space-3);
+
+    button {
+      background: transparent;
+      border: 0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: var(--p-text-xs);
+      font-weight: var(--p-weight-semibold);
+      color: var(--p-text-muted);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background var(--p-duration-fast) var(--p-ease-out),
+                  color var(--p-duration-fast) var(--p-ease-out);
+
+      &:hover { background: var(--p-surface); color: var(--p-accent); }
+      &:focus-visible {
+        outline: var(--p-focus-width) solid var(--p-focus-ring);
+        outline-offset: var(--p-focus-offset);
+      }
+
+      &.is-disabled,
+      &:disabled {
+        color: var(--p-text-subtle);
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /*  C2.1.4: active filter state */
+      &.is-active {
+        background: var(--p-accent);
+        color: var(--p-text-on-accent);
+      }
+      &.is-active:hover {
+        background: var(--p-accent-hover);
+        color: var(--p-text-on-accent);
+      }
+    }
+  }
+
+  /*  C2.1.4: "All" pill - same look as letter buttons but slightly wider and
+      separated from the letters by a thin divider for visual rhythm. */
+  &__alpha-all {
+    margin-right: 4px;
+    padding: 2px 10px !important;
+    border-right: 1px solid var(--p-border) !important;
+    border-radius: 4px 0 0 4px !important;
+  }
+
+  /*  Empty state under the alphabet filter when no items match. */
+  &__empty {
+    padding: var(--p-space-4);
+    text-align: center;
+    font-size: var(--p-text-sm);
+    color: var(--p-text-muted);
+  }
+
+  /*  ---- Results (search) -------------------------------------------------- */
+  &__results {
+    margin-top: var(--p-space-3);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /*  ---- Full alphabetical list (C2.1.2) ---------------------------------- */
+  /*  CSS columns: items flow top-to-bottom, then jump to the next column.
+      This is the "phonebook" reading direction the user asked for. The
+      column-width drives how many columns fit on the available width;
+      browser balances the column heights automatically.
+      In RTL (Arabic etc.) columns flow right-to-left automatically because
+      we set direction: rtl on the player root. */
+  &__full {
+    margin-top: var(--p-space-3);
+    column-width: 200px;
+    column-gap: var(--p-space-3);
+    column-fill: balance;
+  }
+
+  /*  Each row wrapper - prevent column breaks inside one item (especially
+      important if an item is currently expanded with a periods drawer). */
+  &__full-item-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;       /* legacy fallback */
+    -webkit-column-break-inside: avoid; /* WebKit < 84 */
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  /*  ---- Single index row ------------------------------------------------- */
+  &__row {
+    border-radius: var(--p-radius-sm);
+
+    &.is-open {
+      background: var(--p-accent-soft);
+    }
+  }
+
+  &__row-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__row-main {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--p-space-2);
+    padding: 7px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-text);
+    font-family: inherit;
+    font-size: var(--p-text-sm);
+    cursor: pointer;
+    text-align: left;
+    min-width: 0;
+
+    &:hover { background: rgba(57, 84, 99, 0.06); }
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  &__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__mark {
+    background: rgba(57, 84, 99, 0.18);
+    color: var(--p-accent);
+    font-weight: var(--p-weight-semibold);
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  &__row-meta {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: var(--p-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__row-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-text-muted);
+    cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--p-duration-fast) var(--p-ease-out);
+    }
+
+    &:hover { background: var(--p-surface); color: var(--p-text); }
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  /*  ---- Periods list (C2.1.4 single-line layout) ------------------------ */
+  /*  Each period button is a single horizontal line:
+        [num] 01:13:52 · 5 min 45                   [▶]
+      Compact, no chance of overlap. */
+  &__periods {
+    padding: var(--p-space-2) var(--p-space-2) var(--p-space-3);
+    border-top: 1px solid var(--p-border);
+    /*  C2.1.6: closing bottom border missing in C2.1.5 - the drawer
+        looked unfinished without it. Left/right borders not needed
+        because __row.is-open already provides the accent-soft fill that
+        defines the lateral edges. */
+    border-bottom: 1px solid var(--p-border);
+    background: var(--p-surface);
+    border-radius: 0 0 var(--p-radius-sm) var(--p-radius-sm);
+    margin: 0 4px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    /*  C2.1.5: cap to ~4 periods visible before scroll (was 6 in C2.1.4).
+        4 periods × ~38px button + 3 × 5px gap + padding ≈ 185px. */
+    max-height: 185px;
+    overflow-y: auto;
+  }
+
+  &__period {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-2);
+    padding: 7px 10px;
+    background: transparent;
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-sm);
+    color: var(--p-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--p-duration-fast) var(--p-ease-out),
+                border-color var(--p-duration-fast) var(--p-ease-out);
+
+    &:hover {
+      background: var(--p-accent-soft);
+      border-color: var(--p-border-strong);
+    }
+
+    /*  The period currently containing playback position */
+    &.is-current {
+      background: var(--p-accent-soft);
+      border-color: var(--p-accent);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  &__period-num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--p-accent-soft);
+    color: var(--p-accent);
+    font-size: 11px;
+    font-weight: var(--p-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__period.is-current &__period-num {
+    background: var(--p-accent);
+    color: var(--p-text-on-accent);
+  }
+
+  /*  Single-line info: start timecode · duration */
+  &__period-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__period-start {
+    font-variant-numeric: tabular-nums;
+    color: var(--p-text);
+    font-weight: var(--p-weight-semibold);
+  }
+
+  &__period-sep {
+    color: var(--p-text-subtle);
+    flex: 0 0 auto;
+  }
+
+  &__period-duration {
+    color: var(--p-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__period.is-current &__period-duration {
+    color: var(--p-accent);
+    font-weight: var(--p-weight-medium);
+  }
+
+  &__period-cta {
+    flex: 0 0 auto;
+    color: var(--p-text-subtle);
+    display: inline-flex;
+    align-items: center;
+
+    svg { width: 14px; height: 14px; }
+  }
+
+  &__period:hover &__period-cta,
+  &__period.is-current &__period-cta {
+    color: var(--p-accent);
+  }
+}

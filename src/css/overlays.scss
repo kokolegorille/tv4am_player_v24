@@ -1,0 +1,1234 @@
+:root {
+    /* Internal variables, prefixed with ov for namespace */
+    --ov-color: white;
+    --ov-link-color: #ccc;
+    --ov-opacity: 92%;
+    --ov-padding: .5rem;
+    --ov-gap: .5rem;
+    --ov-z-index: 10;
+    --ov-active: #008dc9;
+    ;
+
+    --background: #FFFFFF;
+    --text-primary: #3c4245;
+    --link-primary: black;
+    --active: #788389;
+    --text-important: #d86422;
+    --backgroundclient: #e7e7e7;
+    --hoverc: #788389;
+    --hover: #788389;
+    --text: #000;
+    --text-active: #fff;
+	
+
+	  --overlay-bg: rgba(var(--active-rgb), 0.6);
+	  --overlay-hover-bg: rgba(var(--active-rgb), 0.8);
+	  --overlay-border: rgba(255, 255, 255, 0.25);
+	  --overlay-color: #ffffff;
+	  --overlay-shadow: rgba(0, 0, 0, 0.3); 
+	  --star-inactive: rgba(255, 255, 255, 0.6);
+	  --star-active: #FFD700;
+	  /* C8.5: accent unique des overlays (synthe, polls). Un seul endroit a
+	     changer pour recolorer tous les overlays. Retombe sur --active (la
+	     couleur client) si non defini dans clientStyles. */
+	  --overlay-accent: var(--active, #395463);
+	  --overlay-accent-text: #ffffff;
+
+}
+
+// PDF Viewer
+
+// .pdf-wrapper {
+//     --pdf-sidebar-width: 120px;
+//     display: flex;
+//     display: -webkit-box; /* Webkit prefix for flex-like behavior */
+//     display: -ms-flexbox; /* Prefix for older Microsoft browsers */
+//     height: 100%;
+//     overflow: hidden;
+//     .pdf-sidebar {
+//         width: var(--pdf-sidebar-width);
+//         border-right: solid 1px #ccc;
+//         overflow-y: auto;
+//         .pdf-thumbnail {
+//             margin: 6px;
+//             cursor: pointer;
+//             border: solid 1px #ccc;
+//             &.active {
+//                 border: solid 1px blue;
+//             }
+//             img {
+//                 width: 100%;
+//             }
+//             .pdf-page-number {
+//                 text-align: center;
+//                 font-size: 12px;
+//             }
+//         }
+//     }
+//     .pdf-main-content {
+//         // height: 100%;
+//         // overflow-y: auto;
+//         position: relative;
+//         .pdf-toolbar {
+//             position: fixed;
+//             top: 0;
+//             left: var(--pdf-sidebar-width);
+//             padding: 6px;
+//             gap: 6px;
+//             display: flex;
+//             display: -webkit-box; /* Webkit prefix for flex-like behavior */
+//             display: -ms-flexbox; /* Prefix for older Microsoft browsers */
+//             color: #000;
+//             span, button {
+//                 white-space: nowrap;
+//             }
+//         }
+//         .pdf-canvas {
+//             height: 100%;
+//             overflow-y: auto;
+//             // justify-content: center;
+//             // align-items: center;
+//             canvas {
+//                 border: solid 1px black;
+//             }
+//         }
+//     }
+// }
+
+
+.pdf-wrapper {
+    height: 100vh; /* Full viewport height */
+    overflow: hidden; /* Prevent overflow */
+    position: relative; /* Contain floated children */
+
+    .pdf-sidebar {
+        width: 120px; /* Fixed sidebar width */
+        height: 100%; /* Take full height of the parent */
+        float: left; /* Float the sidebar to the left */
+        border-right: solid 1px #ccc; /* Separator line */
+        overflow-y: auto; /* Make sidebar scrollable if needed */
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+
+        .pdf-thumbnail {
+            margin: 6px;
+            cursor: pointer;
+            border: solid 1px #ccc;
+            &.active {
+                border: solid 1px blue;
+            }
+            img {
+                width: 100%;
+            }
+            .pdf-page-number {
+                text-align: center;
+                font-size: 12px;
+            }
+        }
+    }
+
+    .pdf-main-content {
+        margin-left: 120px; /* Push the content next to the sidebar */
+        height: 100%; /* Take full height of the parent */
+        overflow-y: auto; /* Enable scrolling for the main content */
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        position: relative;
+
+        .pdf-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 6px;
+            background-color: #fff; /* Ensure toolbar remains visible */
+            border-bottom: solid 1px #ccc; /* Optional: Toolbar bottom border */
+            color: #000;
+
+            span,
+            button {
+                white-space: nowrap;
+            }
+        }
+
+        .pdf-canvas {
+            height: calc(100% - 40px); /* Adjust height, subtracting toolbar height */
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px;
+
+            canvas {
+                border: solid 1px black;
+            }
+        }
+    }
+}
+
+// END PDF Viewer
+
+// // FULLSCREEN
+// .simulated-fullscreen {
+//     position: fixed;
+//     top: 0;
+//     left: 0;
+
+//     width: 100vw;
+//     // height: 100vh;
+//     padding-top: env(safe-area-inset-bottom);
+//     height: calc(100vh - env(safe-area-inset-bottom));
+
+//     background-color: black;
+// }
+// #player-container {
+//     aspect-ratio: 16 / 9;
+//     position: relative;
+//     width: 100%;
+//     // max-width: 640px; /* Optional: Limit max width */
+//     margin: 0 auto;
+// }
+
+// div[button="custom-fullscreen"] {
+//     // Put the button at the end of the wrapper
+//     order: 99;
+// }
+// // END FULLSCREEN
+
+.plugin-mountpoint {
+    // DEBUG
+    // background-color: pink;
+    z-index: 0;
+    overflow-y: auto;
+    // Avoid scroll propagation to parent
+    overscroll-behavior: contain;
+}
+
+.widget-wrapper {
+    height: 100%;
+    // Do not set to 100% as it can overflow!
+    width: 99%;
+    
+    .widget-links {
+        color: var(--ov-color);
+        width: 100%;
+        height: 100%;
+        position: relative;
+
+        .face-link,
+        .overlay-link {
+            cursor: pointer;
+        }
+
+        // Left wrapper, like synthes
+        .text-left-links {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--ov-gap);
+        }
+
+        // Left wrapper, like overlays
+        .text-right-links {
+            position: absolute;
+            right: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--ov-gap);
+			align-items: flex-end;
+        }
+
+        // Style for markdown content
+        .text-right-link,
+        .text-left-link {
+            position: relative;
+            bottom: 1px;
+            left: 10px;
+            width: 650px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem;
+
+            /* NOUVEAU STYLE */
+            background: var(--overlay-bg);
+            border: 1px solid var(--overlay-border);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: var(--overlay-color);
+            font-family: "Montserrat", sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.5;
+            padding: 15px 25px;
+            border-radius: 0 16px 16px 0;          /* coins arrondis à droite */
+            box-shadow: 0 4px 16px var(--overlay-shadow);
+            transition:
+                background 0.3s ease,
+                transform 0.2s ease,
+                box-shadow 0.3s ease;
+
+            /* conserve l’opacité initiale si nécessaire */
+            opacity: 1;  
+
+            img {
+                    display: block;
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                    border-radius: 50%;
+                    margin: 8px auto 0;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            }
+
+            @media screen and (max-width: 768px) {
+                max-width: 150px;
+                max-height: 50px;
+                font-size: 10px; 
+
+                img {
+                    display: none;
+                    visibility: hidden;
+                }
+            }
+            a {
+                color: white;
+            }
+        }
+
+        .face-links {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--ov-gap);
+
+            .face-link {
+              /* C8.8 - LOWER THIRD (retour au modele "vert" bien proportionne
+                 + ajustements demandes):
+                 - LOGO: carre BLANC, aligne sur toute la hauteur du bloc
+                   (nom + fonction), a gauche.
+                 - NOM: bloc plein accent, texte blanc, casse LAISSEE TELLE
+                   QUE SAISIE par la regie (pas de transform).
+                 - FONCTION: fond BLANC, texte couleur accent FONCEE
+                   automatiquement (color-mix accent 80% + noir) => lisible
+                   sur blanc meme si l accent est moyennement clair.
+                 - Une seule variable a maintenir: --overlay-accent. */
+              position: relative;
+              bottom: 1px;
+              left: 10px;
+              z-index: 2;
+              display: inline-flex;
+              flex-direction: row;
+              align-items: stretch;
+              gap: 0;
+              width: auto;
+              max-width: 760px;
+              padding: 0;
+              background: none;
+              border: none;
+              cursor: pointer;
+              font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+              border-radius: 0 8px 8px 0;
+              overflow: hidden;
+              box-shadow: 0 6px 20px var(--overlay-shadow);
+              animation: tv4amLowerThirdIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+              transition: transform 0.2s ease;
+
+              /* LOGO - carre blanc, pleine hauteur du bloc */
+              .face-link__logo {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 62px;
+                background: #ffffff;
+                img {
+                  width: 42px;
+                  height: 42px;
+                  object-fit: contain;
+                  display: block;
+                }
+              }
+
+              /* BODY - colonne: nom (haut) + fonction (bas) */
+              .face-link__body {
+                flex: 1 1 auto;
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+              }
+
+              /* NOM - bloc plein accent, blanc, casse regie */
+              .face-link__name {
+                display: block;
+                background: var(--overlay-accent);
+                color: var(--overlay-accent-text);
+                font-size: 1.35rem;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+                line-height: 1.2;
+                text-transform: none;
+                padding: 8px 20px;
+                white-space: nowrap;
+              }
+
+              /* FONCTION - fond blanc, texte accent fonce auto (lisible) */
+              .face-link__role {
+                display: block;
+                background: #ffffff;
+                color: color-mix(in srgb, var(--overlay-accent) 80%, black);
+                font-size: 0.92rem;
+                font-weight: 600;
+                letter-spacing: 0.2px;
+                line-height: 1.35;
+                text-transform: none;
+                padding: 5px 20px;
+              }
+
+              /* Compat classes eventuelles */
+              .name, .speaker-name { font-weight: 700; }
+              .role, .speaker-title {
+                color: color-mix(in srgb, var(--overlay-accent) 80%, black);
+                font-weight: 600;
+              }
+            }
+        }
+
+        .overlay-links {
+            position: absolute;
+            right: 0;
+            /* C7.5: décalé vers le bas pour ne PAS chevaucher la zone
+               d'overlay player (date / titre) en haut, qui passait au-dessus
+               et rendait le premier lien difficilement cliquable. On
+               descend les liens sous cette zone. */
+            top: 64px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--ov-gap);
+
+            /* C8.1 (mobile): sur petit écran la zone info player est plus
+               compacte; 64px gaspillait l'espace vertical déjà réduit. */
+            @media screen and (max-width: 768px) {
+                top: 44px;
+            }
+            padding: var(--ov-padding);
+            /* z-index relevé au-dessus de la zone info player pour rester
+               cliquable, tout en restant sous les modales/polls. */
+            z-index: 6;
+            align-items: flex-end;
+            animation: fadeInSlide 0.4s ease-out forwards;
+            overflow: hidden;
+
+            /* C7.5: style overlay-link repris du bloc fourni, adapté aux
+               variables --client-* du thème (avec fallback sur les valeurs
+               d'origine pour les contextes où --client-* n'est pas chargé). */
+            .overlay-link {
+                position: relative;
+                display: block;
+                padding: 10px 18px;
+                min-width: 140px;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                background: var(--client-glass-bg, rgba(0, 0, 0, 0.6));
+                border: 1px solid var(--client-glass-border, rgba(255, 255, 255, 0.2));
+                border-left: 3px solid var(--client-accent, #1F4E79);
+                border-radius: 8px;
+                color: var(--client-glass-text, #FFFFFF);
+                font-family: var(--p-font-ui, "Montserrat", sans-serif);
+                font-size: 13px;
+                font-weight: 600;
+                line-height: 1.3;
+                letter-spacing: 0.02em;
+                text-align: center;
+                text-decoration: none;
+                cursor: pointer;
+                overflow: hidden;
+
+                box-shadow:
+                    0 2px 8px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+                animation: overlay-slide-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                transition: all 0.25s ease;
+
+                /* Shimmer effect (3 passes au démarrage). */
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(
+                        90deg,
+                        transparent,
+                        var(--client-accent-soft, rgba(31, 78, 121, 0.12)),
+                        rgba(255, 255, 255, 0.3),
+                        var(--client-accent-soft, rgba(31, 78, 121, 0.12)),
+                        transparent
+                    );
+                    transform: translateX(-100%);
+                    animation: overlay-shimmer 2.5s 0.5s ease-in-out 3;
+                    pointer-events: none;
+                }
+
+                &:hover {
+                    background: var(--client-accent, #1F4E79);
+                    color: #FFFFFF;
+                    border-color: var(--client-accent, #1F4E79);
+                    border-left-color: var(--client-accent, #1F4E79);
+                    transform: translateY(-2px);
+                }
+
+                img {
+                    display: block;
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                    border-radius: 50%;
+                    margin: 8px auto 0;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                }
+
+                /* C7.5: responsive mobile - liens plus compacts, lisibles,
+                   et toujours cliquables sur petit écran. */
+                @media screen and (max-width: 768px) {
+                    min-width: 0;
+                    max-width: 60vw;
+                    padding: 8px 12px;
+                    font-size: 12px;
+                    border-radius: 6px;
+
+                    img {
+                        display: none;
+                        visibility: hidden;
+                    }
+                }
+                @media screen and (max-width: 480px) {
+                    max-width: 70vw;
+                    padding: 7px 10px;
+                    font-size: 11px;
+                }
+            }
+        }
+    }
+
+@keyframes overlay-slide-in {
+    0%   { opacity: 0; transform: translateX(30px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes overlay-shimmer {
+    0%, 100% { transform: translateX(-100%); }
+    40%      { transform: translateX(100%); }
+}
+
+/* C6.1: .subtitles - bloc subtitle live affiché par le plugin LIVE en
+   overlay sur le player. Refait en style v24 cohérent avec .transcriptions
+   (panneau contextuel) et le badge CameraIndicator. Le positionnement
+   absolute / bottom: 0 est conservé (c'est un overlay player). */
+.subtitles {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+
+    /* Sizing: petit overlay, 1-3 lignes max. */
+    min-height: 36px;
+    max-height: 96px;
+    overflow-y: auto;
+
+    /* Glass dark cohérent avec les autres overlays v24. */
+    background: var(--client-glass-bg, rgba(15, 23, 42, 0.78));
+    color: var(--client-glass-text, #F1F5F9);
+    border-radius: 6px;
+    padding: 8px 14px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    /* Typographie subtitle: corps petit mais lisible, antialiasé. */
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    scroll-behavior: smooth;
+    user-select: none;
+
+    /* Scrollbar quasi invisible. */
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.20);
+        border-radius: 2px;
+    }
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.20) transparent;
+}
+
+.widget-polls {
+  .polls {
+    /* C8.5 - carte sondage centree, style Slido/broadcast.
+       Centrage propre (l ancien left:31% + right:31% + translate(-50%)
+       etait incoherent). Couleurs 100% via --overlay-*. */
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    width: min(460px, 88%);
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    &:empty {
+      display: none !important;
+    }
+
+    .poll {
+      position: relative;
+      width: 100%;
+      color: var(--overlay-color);
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.4;
+      text-align: center;
+      padding: 1.15rem 1.4rem 1.25rem;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--overlay-border);
+      border-top: 3px solid var(--overlay-accent);
+      border-radius: 4px;
+      box-shadow: 0 8px 32px var(--overlay-shadow);
+      animation: tv4amPollIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+      h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        line-height: 1.35;
+      }
+    }
+
+    /* Bouton fermer discret en haut a droite */
+    .poll-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      .close-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.75);
+        background: rgba(255, 255, 255, 0.10);
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+        &:hover {
+          background: rgba(255, 255, 255, 0.22);
+          color: #fff;
+        }
+      }
+    }
+
+    /* ---- RATING (etoiles) ---- */
+    .ratings {
+      display: flex;
+      gap: 0.6rem;
+      padding-top: 0.6rem;
+      place-content: center;
+    }
+
+    .option,
+    .star {
+      cursor: pointer;
+      outline: none;
+    }
+    .option:focus,
+    .star:focus {
+      outline: 2px solid var(--overlay-accent);
+      outline-offset: 2px;
+    }
+
+    .star {
+      font-size: 2.1rem;
+      color: var(--star-inactive);
+      transition: color 0.18s ease, transform 0.18s ease;
+      &:hover {
+        transform: scale(1.18);
+      }
+    }
+    .star.active {
+      color: var(--star-active);
+    }
+    /* Le remplissage progressif au survol est gere par le JS (voteHover):
+       les etoiles pleines FaStar prennent la couleur active. */
+    .star svg {
+      display: block;
+    }
+
+    .results {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ---- MULTIPLE CHOICE (questions, style Slido) ---- */
+    .poll__options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+
+    .poll__option {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--overlay-color);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--overlay-border);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateX(3px);
+      }
+
+      .poll__option-check {
+        flex: 0 0 auto;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .poll__option-label {
+        flex: 1 1 auto;
+        line-height: 1.3;
+      }
+    }
+
+    .poll__option--selected {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--overlay-accent);
+
+      .poll__option-check {
+        background: var(--overlay-accent);
+        border-color: var(--overlay-accent);
+        box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    .poll__submit {
+      margin-top: 0.75rem;
+      align-self: center;
+      padding: 0.55rem 1.8rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--overlay-accent-text);
+      background: var(--overlay-accent);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.15s ease;
+
+      &:hover:not(:disabled) {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    }
+
+    /* Etat merci */
+    .poll--thankyou h3 {
+      margin: 0.25rem 0;
+    }
+  }
+}
+
+
+
+    .overlay-link:hover {
+          background: var(--overlay-hover-bg);
+		  transform: translateY(-3px) scale(1.03);
+		  box-shadow: 0 4px 20px var(--overlay-shadow);
+    }
+
+	.overlay-link:focus {
+	  outline: 2px solid rgba(255,255,255,0.8);
+	  outline-offset: 2px;
+    }
+
+    .widget {
+        background-color: #000000eb;
+        opacity: var(--ov-opacity);
+        color: var(--ov-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        /* On positionne le contenu principal au-dessus des overlay-links */
+        z-index: 3;
+
+        @media screen and (max-width: 768px) {
+            height: 750px;
+        }
+
+        .widget-close {
+            position: absolute;
+            top: 1rem;
+            right: 0;
+            z-index: 4;
+
+            a {
+                // width: 1rem;
+                // height: 1rem;
+                padding: var(--ov-padding);
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #1F3A93;
+                color: white;
+                font-size: 18px;
+                font-weight: bold;
+                border: none;
+                border-radius: 50%;
+                cursor: pointer;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+
+                &:hover {
+                    background-color: #FF4C4C;
+                    /* Couleur au survol */
+                    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+                    transform: scale(1.1);
+                    /* Léger zoom */
+                }
+
+            }
+        }
+
+        // This contains embed overlays
+        // Avoid 100%, as it overflows 
+        .widget-embed {
+            width: 99%;
+            height: 99%;
+            background-color: white;
+            color: black;
+        }
+
+        .widget-content {
+            /* C8.10 - Overlay PAUSE, Template A "fiche institutionnelle".
+               Surface plein ecran sombre neutre; accent client en TOUCHES
+               (filet sous le nom, vignette active, bouton), pas en aplat.
+               Sobriete corporate/bancaire. Typo Inter. Plus de marges en
+               dur ni de couleurs codees en dur. */
+            max-width: 1024px;
+            width: 100%;
+            height: 100%;
+            padding: var(--ov-padding) var(--ov-padding) 0;
+            font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+            color: var(--ov-color, #F1F5F9);
+            overflow-y: auto;
+
+            .btn {
+                cursor: pointer;
+                margin-top: 1.5rem;
+                padding: 0.6rem 1.6rem;
+                font-family: inherit;
+                font-size: 0.9rem;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+                color: var(--ov-color, #F1F5F9);
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 4px;
+                transition: background 0.18s ease, border-color 0.18s ease;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.16);
+                    border-color: var(--ov-active, var(--active));
+                }
+            }
+
+            .widget-face {
+                display: flex;
+                flex-direction: column;
+                gap: 1.25rem;
+                max-width: 860px;
+                margin: 0 auto;
+                padding-top: 2.5rem;
+
+                .face-top {
+                    display: flex;
+                    gap: 1.5rem;
+                    align-items: flex-start;
+                }
+
+                .top-right {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.35rem;
+                    min-width: 0;
+                    flex: 1 1 auto;
+                    /* filet accent sous le bloc nom (signature commune) */
+                    padding-bottom: 0.6rem;
+                    border-bottom: 2px solid var(--ov-active, var(--active));
+                }
+
+                .slogan {
+                    font-style: italic;
+                    font-size: 0.95rem;
+                    color: rgba(241, 245, 249, 0.75);
+                    margin: 0;
+                }
+
+                .bio {
+                    font-family: inherit;
+                    font-size: 0.95rem;
+                    line-height: 1.6;
+                    letter-spacing: 0.1px;
+                    white-space: break-spaces;
+                    color: rgba(241, 245, 249, 0.9);
+                    margin-top: 0.25rem;
+                    p { margin: 0 0 0.75rem; }
+                }
+
+                .logo-wrapper {
+                    flex: 0 0 auto;
+                    align-self: flex-start;
+                }
+
+                img.logo {
+                    max-width: 120px;
+                    max-height: 90px;
+                    object-fit: contain;
+                }
+            }
+
+            .profile {
+                object-fit: cover;
+                width: 120px;
+                height: 120px;
+                border-radius: 8px;
+                flex: 0 0 auto;
+                transition: transform 0.18s ease, box-shadow 0.18s ease;
+            }
+
+            .widget-faces {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 1rem;
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+            }
+
+            /* Vignettes des autres intervenants - sobres, sans bordure noire */
+            .card-face {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.6rem;
+                width: 130px;
+                font-size: 0.78rem;
+                text-align: center;
+                line-height: 1.3;
+                cursor: pointer;
+                border: 1px solid transparent;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.04);
+                transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.10);
+                    transform: translateY(-2px);
+                }
+
+                .profile {
+                    width: 84px;
+                    height: 84px;
+                    border-radius: 6px;
+
+                    &:hover {
+                        transform: none;
+                        box-shadow: none;
+                    }
+                    &.active {
+                        border: solid 3px var(--ov-active, var(--active));
+                    }
+                }
+
+                &.card-face--active,
+                &:has(.profile.active) {
+                    border-color: var(--ov-active, var(--active));
+                    background: rgba(255, 255, 255, 0.10);
+                }
+            }
+        }
+    }
+}
+
+
+p.face-name {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    margin: 0;
+    color: #FFFFFF;
+}
+
+p.role {
+    /* C8.10: role en couleur accent, sans soulignement (rendu pro) */
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    margin: 0;
+    color: var(--ov-active, var(--active));
+    text-decoration: none;
+}
+
+
+
+/* C8.5: regle d interaction unifiee plus bas (variables uniquement).
+   L ancien hover a gradient code en dur (#4a657d) a ete retire. */
+
+/* Adaptation responsive */
+@media (max-width: 700px) {
+    .widget-wrapper .widget-links .face-links .face-link {
+        max-width: calc(100% - 10px);
+        left: 5px;
+        bottom: 0;
+        gap: 0;
+    }
+    .widget-wrapper .widget-links .face-links .face-link .face-link__logo {
+        width: 48px;
+        img { width: 32px; height: 32px; }
+    }
+    .widget-wrapper .widget-links .face-links .face-link .face-link__name {
+        font-size: 1.05rem;
+        padding: 6px 14px;
+        white-space: normal;
+    }
+    .widget-wrapper .widget-links .face-links .face-link .face-link__role {
+        font-size: 0.82rem;
+        padding: 4px 14px;
+    }
+}
+
+@media (orientation: portrait) {
+    .jwplayer:fullscreen .widget-wrapper .widget-links .overlay-links .overlay-link,
+    .jwplayer:-webkit-full-screen .widget-wrapper .widget-links .overlay-links .overlay-link,
+    .jwplayer:-moz-full-screen .widget-wrapper .widget-links .overlay-links .overlay-link {
+        max-width: 550px;
+    }
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+    .widget-wrapper .widget-links .overlay-links .overlay-link {
+        max-width: 350px;
+        font-size: 10px;
+    }
+    
+    .widget-wrapper .widget-links .overlay-links {
+        top: 2%;
+        font-size: 9px;
+    }
+}
+
+@media (orientation: portrait) and (max-width: 1550px) {
+    .jwplayer:fullscreen .widget-wrapper .widget-links .overlay-links .overlay-link,
+    .jwplayer:-webkit-full-screen .widget-wrapper .widget-links .overlay-links .overlay-link,
+    .jwplayer:-moz-full-screen .widget-wrapper .widget-links .overlay-links .overlay-link {
+        max-width: 550px;
+    }
+    
+    .jwplayer:fullscreen .widget-wrapper .widget-links .overlay-links,
+    .jwplayer:-webkit-full-screen .widget-wrapper .widget-links .overlay-links,
+    .jwplayer:-moz-full-screen .widget-wrapper .widget-links .overlay-links {
+        top: 31%;
+        font-size: 9px;
+    }
+}
+
+/* Hover et focus */
+.widget-wrapper .widget-links .overlay-links .overlay-link:hover {
+  background: var(--overlay-hover-bg);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.widget-wrapper .widget-links .overlay-links .overlay-link:focus {
+  box-shadow: 0 0 0 3px rgba(31, 58, 147, 0.5);
+}
+
+
+/* C8.5: apparition du lower third (glisse depuis la gauche, broadcast) */
+@keyframes tv4amLowerThirdIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* C8.5: apparition de la carte sondage (pop + fondu) */
+@keyframes tv4amPollIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .widget-polls .polls {
+    width: min(420px, 92%);
+    top: 45%;
+  }
+  .widget-polls .polls .poll {
+    font-size: 0.9rem;
+    padding: 0.9rem 1rem 1rem;
+  }
+  .widget-polls .polls .star {
+    font-size: 1.7rem;
+  }
+  .widget-polls .polls .poll__option {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.88rem;
+  }
+}
+
+
+.widget-wrapper .widget-links .face-links .face-link:hover {
+  transform: translateY(-2px);
+}
+.widget-wrapper .widget-links .face-links .face-link:hover .face-link__name {
+  background: var(--overlay-hover-bg);
+}
+.widget-wrapper .widget-links .face-links .face-link:focus {
+  outline: 2px solid var(--active);
+  outline-offset: 2px;
+}
+/* ============================================================================
+   C8.12 (mobile) - Overlay PAUSE responsive iPhone/petits ecrans.
+   La fiche intervenant (photo 120px + texte en ligne) debordait sur mobile.
+   En compact: photo reduite et empilage vertical, paddings resserres,
+   vignettes et bouton adaptes. CSS uniquement, aucun impact desktop.
+   ============================================================================ */
+@media (max-width: 700px) {
+  .widget-wrapper .widget .widget-content {
+    padding: 12px 14px 0;
+
+    .widget-face {
+      padding-top: 1.25rem;
+      gap: 0.9rem;
+
+      .face-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        text-align: center;
+      }
+
+      .top-right {
+        align-items: center;
+        text-align: center;
+      }
+
+      .bio {
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+    }
+
+    .profile {
+      width: 96px;
+      height: 96px;
+    }
+
+    p.face-name,
+    .face-name {
+      font-size: 1.1rem;
+    }
+
+    .widget-faces {
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+    }
+
+    .card-face {
+      width: 100px;
+      padding: 0.45rem;
+      font-size: 0.72rem;
+
+      .profile {
+        width: 68px;
+        height: 68px;
+      }
+    }
+
+    .btn {
+      margin-top: 1rem;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+    }
+  }
+}

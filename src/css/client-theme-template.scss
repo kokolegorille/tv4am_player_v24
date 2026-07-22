@@ -1,0 +1,94 @@
+/*  ============================================================================ */
+/*  tv4am-player - Modèle de thème client */
+/*  ============================================================================ */
+/*  */
+/*  AUDIENCE */
+/*    Ce fichier s'adresse aux OPÉRATEURS, pas aux développeurs. C'est le SEUL */
+/*    fichier à éditer pour customiser l'apparence du player pour un client. */
+/*  */
+/*  MODE D'EMPLOI */
+/*    1. Copier ce fichier dans le dossier de l'événement. */
+/*    2. Le renommer `clientStyles.scss` (ou .css selon le build). */
+/*    3. Modifier les quatre valeurs ci-dessous selon la marque du client. */
+/*    4. Sauvegarder et déployer. */
+/*  */
+/*  LES QUATRE VARIABLES À ÉDITER */
+/*    --p-accent      Couleur de marque du client (boutons actifs, liens, */
+/*                    éléments mis en valeur). Format hex, ex: #1A6F4F. */
+/*  */
+/*    --p-accent-rgb  La même couleur, exprimée en triplet RGB sans le #. */
+/*                    Pour #1A6F4F, c'est : 26, 111, 79. */
+/*                    Pourquoi ? Parce que rgba() en CSS a besoin des trois */
+/*                    composantes RGB séparées pour les semi-transparences. */
+/*  */
+/*    --p-surface     Couleur de fond de base. Quasi toujours #FFFFFF (blanc) */
+/*                    pour le thème clair, ou #FAFAFA (off-white) sur demande. */
+/*                    Pour un événement en thème sombre par défaut, mettre */
+/*                    #0F172A et ajouter aussi `theme="dark"` au snippet embed. */
+/*  */
+/*    --p-font-ui     La police UI. Inter par défaut. À changer uniquement si */
+/*                    le client impose sa police corporate (et que le fichier */
+/*                    woff2 correspondant est disponible sur le S3). */
+/*  */
+/*  CE QUE VOUS NE POUVEZ PAS (ET NE DEVEZ PAS) ÉDITER */
+/*    Les couleurs des états système (rouge LIVE, bleu UPCOMING, gris VOD) */
+/*    sont universelles et volontairement non personnalisables. Elles portent */
+/*    une signification conventionnelle reconnaissable par tous. */
+/*  */
+/*  EXEMPLES PAR PROFIL CLIENT */
+/*  */
+/*    Banque privée - Pictet (vert sobre) : */
+/*      --p-accent: #1A6F4F; */
+/*      --p-accent-rgb: 26, 111, 79; */
+/*      --p-surface: #FFFFFF; */
+/*      --p-font-ui: "Inter", system-ui, sans-serif; */
+/*  */
+/*    Institution internationale (bleu corporate) : */
+/*      --p-accent: #1E3A8A; */
+/*      --p-accent-rgb: 30, 58, 138; */
+/*      --p-surface: #FFFFFF; */
+/*      --p-font-ui: "Inter", system-ui, sans-serif; */
+/*  */
+/*    Course de bateaux (aqua marine) : */
+/*      --p-accent: #0891B2; */
+/*      --p-accent-rgb: 8, 145, 178; */
+/*      --p-surface: #FFFFFF; */
+/*      --p-font-ui: "Inter", system-ui, sans-serif; */
+/*  */
+/*    Congrès médical (teal sérieux) : */
+/*      --p-accent: #0D9488; */
+/*      --p-accent-rgb: 13, 148, 136; */
+/*      --p-surface: #FFFFFF; */
+/*      --p-font-ui: "Inter", system-ui, sans-serif; */
+/*  */
+/*  CONVERTIR HEX -> RGB */
+/*    En ligne : https://www.color-hex.com/  -> entrer #1A6F4F -> ligne "RGB". */
+/*    Ou dans la console développeur : */
+/*      parseInt("1A", 16)  // -> 26 */
+/*      parseInt("6F", 16)  // -> 111 */
+/*      parseInt("4F", 16)  // -> 79 */
+/*  */
+/*  EN CAS D'ERREUR */
+/*    Hex incorrect : la couleur sera fausse, mais rien ne casse. */
+/*    RGB incorrect : les ombres et overlays semi-transparents auront une */
+/*      mauvaise teinte. Toujours s'assurer que le RGB correspond exactement */
+/*      au hex. */
+/*    Police inconnue : repli silencieux sur system-ui. */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-player-root {
+
+  /*  1. Couleur de marque - remplacer par la couleur du client */
+  --p-accent: #395463;
+
+  /*  2. Même couleur en RGB (doit correspondre exactement au hex ci-dessus) */
+  --p-accent-rgb: 57, 84, 99;
+
+  /*  3. Surface de base - généralement #FFFFFF sauf demande off-white */
+  --p-surface: #FFFFFF;
+
+  /*  4. Police UI - laisser Inter sauf si le client impose sa police */
+  --p-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+}

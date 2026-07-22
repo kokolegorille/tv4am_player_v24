@@ -1,0 +1,335 @@
+/*  ============================================================================ */
+/*  tv4am-player - Layout (v24, lot C1.6) */
+/*  ============================================================================ */
+/*  */
+/*  CHANGES IN LOT C1.6 - pinned sidebar height fix (no more empty zones) */
+/*  */
+/*    The previous pinned grid let the sidebar span two rows and size to its */
+/*    content, which inflated the grid rows when the playlist was long and */
+/*    left large empty areas when it was short. */
+/*  */
+/*    New approach: a clean 3-row grid */
+/*        row 1: "stage   sidebar"   (video + playlist side by side) */
+/*        row 2: "actionbar actionbar" (action bar, full width, one line) */
+/*        row 3: "panel    panel"     (context panel, full width) */
+/*  */
+/*    The sidebar height is locked to the STAGE height via the "absolute child" */
+/*    trick: the grid cell (.tv4am-layout__drawer) holds .tv4am-playlist-drawer */
+/*    as position:absolute inset:0. With an absolute child, the cell has zero */
+/*    intrinsic height, so it never inflates row 1 - the row height is driven */
+/*    solely by the stage's aspect-ratio. The cell then stretches to that */
+/*    height (grid align default) and the playlist scrolls internally. */
+/*  */
+/*    Result: sidebar == video height exactly, action bar stays one line, */
+/*    no empty zones, long playlists scroll inside the sidebar. */
+/*  ============================================================================ */
+
+.tv4am-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--p-surface);
+  color: var(--p-text);
+
+  border-radius: var(--p-radius-player);
+  overflow: hidden;
+  box-shadow: var(--p-elev-2);
+
+  &__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+  }
+
+  &__video {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__overlays {
+    position: absolute;
+    inset: 0;
+    z-index: var(--p-z-overlay);
+    pointer-events: none;
+    > * { pointer-events: auto; }
+  }
+
+  &__drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    height: 100%;
+    width: var(--p-drawer-w);
+    max-width: 100%;
+    background: var(--p-surface);
+    border-left: 1px solid var(--p-border);
+    box-shadow: var(--p-elev-3);
+    transform: translateX(100%);
+    transition: transform var(--p-duration-slow) var(--p-ease-out);
+    z-index: var(--p-z-drawer);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    &[data-open="true"] {
+      transform: translateX(0);
+    }
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--p-surface-scrim);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--p-duration-base) var(--p-ease-out),
+                visibility 0s linear var(--p-duration-base);
+    z-index: calc(var(--p-z-drawer) - 1);
+    cursor: pointer;
+
+    &[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity var(--p-duration-base) var(--p-ease-out);
+    }
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  THEATER MODE - full viewport, position fixed */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-layout[data-theater="true"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--p-z-toast);
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .tv4am-action-bar,
+  .tv4am-context-panel {
+    display: none;
+  }
+
+  .tv4am-layout__stage {
+    width: 100%;
+    height: auto;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    margin: auto;
+  }
+
+  .tv4am-layout__drawer {
+    z-index: calc(var(--p-z-toast) + 10);
+  }
+  .tv4am-layout__scrim {
+    z-index: calc(var(--p-z-toast) + 9);
+  }
+}
+
+.tv4am-theater-exit {
+  position: absolute;
+  top: var(--p-space-4);
+  right: var(--p-space-4);
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--p-radius-md);
+  color: white;
+  cursor: pointer;
+  z-index: calc(var(--p-z-toast) + 20);
+  backdrop-filter: blur(8px);
+  transition: background var(--p-duration-fast) var(--p-ease-out);
+
+  svg { width: 20px; height: 20px; }
+
+  &:hover { background: rgba(0, 0, 0, 0.75); }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+}
+
+.tv4am-layout:not([data-theater="true"]) .tv4am-theater-exit {
+  display: none;
+}
+
+/*  ============================================================================ */
+/*  PINNED SIDEBAR MODE (desktop) - sidebar locked to stage height */
+/*  ============================================================================ */
+
+.tv4am-layout[data-playlist-pinned="true"] {
+  display: grid;
+  grid-template-columns: 1fr var(--p-sidebar-w);
+  grid-template-areas:
+    "stage     sidebar"
+    "actionbar actionbar"
+    "panel     panel";
+
+  .tv4am-layout__stage { grid-area: stage; }
+  .tv4am-action-bar    { grid-area: actionbar; }
+  .tv4am-context-panel { grid-area: panel; }
+
+  /*  The grid cell: positioning context, zero intrinsic height (child is
+      absolute), stretches to row 1 height = stage height. */
+  .tv4am-layout__drawer {
+    grid-area: sidebar;
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none !important;
+    box-shadow: none;
+    border-left: 1px solid var(--p-border);
+    border-top: none;
+    border-radius: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    display: block;          /* not flex here - the child is absolute */
+  }
+
+  /*  The playlist fills the cell and scrolls internally. */
+  .tv4am-playlist-drawer {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tv4am-layout__scrim { display: none !important; }
+}
+
+/*  Mid breakpoint: narrower sidebar so the video keeps a usable size. */
+@container tv4am-player (max-width: 900px) {
+  .tv4am-layout[data-playlist-pinned="true"] {
+    grid-template-columns: 1fr 260px;
+  }
+}
+
+/*  ============================================================================ */
+/*  COMPACT MODE (< 700px container) - drawer becomes a bottom sheet */
+/*  Applies to BOTH normal and pinned modes. */
+/*  ============================================================================ */
+
+@container tv4am-player (max-width: 700px) {
+
+  /*  Normal-mode drawer -> bottom sheet */
+  .tv4am-layout__drawer {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    /* C8.1 (mobile): plancher de hauteur. 80% du CONTENEUR devenait
+       minuscule quand le layout ne contient que la vidéo 16:9 (pas de
+       métadonnées) - sur iPhone le sheet ne montrait qu'un seul event.
+       Désormais: au moins 320px si le conteneur le permet, jamais plus
+       que le conteneur. */
+    height: min(max(var(--p-bottom-sheet-h), 320px), 100%);
+    max-height: min(max(var(--p-bottom-sheet-h), 320px), 100%);
+    border-left: none;
+    border-top: 1px solid var(--p-border);
+    border-radius: var(--p-radius-lg) var(--p-radius-lg) 0 0;
+    transform: translateY(101%);
+    display: flex;
+    flex-direction: column;
+
+    &[data-open="true"] {
+      transform: translateY(0);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 36px;
+      height: 4px;
+      background: var(--p-border-strong);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
+
+  /*  Safety guard: if pinned attribute is still present in compact (JS should
+      have flipped it to false), force bottom-sheet behavior and restore the
+      playlist child to normal flow. */
+  .tv4am-layout[data-playlist-pinned="true"] {
+    display: flex;
+    flex-direction: column;
+
+    .tv4am-layout__drawer {
+      grid-area: auto;
+      position: absolute;
+      top: auto;
+      bottom: 0;
+      transform: translateY(101%);
+      box-shadow: var(--p-elev-3);
+      border-left: none;
+      border-top: 1px solid var(--p-border);
+      border-radius: var(--p-radius-lg) var(--p-radius-lg) 0 0;
+      /* C8.1: même plancher de hauteur qu'en mode normal */
+      height: min(max(var(--p-bottom-sheet-h), 320px), 100%);
+      max-height: min(max(var(--p-bottom-sheet-h), 320px), 100%);
+
+      &[data-open="true"] {
+        transform: translateY(0);
+      }
+    }
+
+    /*  Restore the playlist child to normal flow in compact. */
+    .tv4am-playlist-drawer {
+      position: relative;
+      inset: auto;
+      height: 100%;
+    }
+
+    .tv4am-layout__scrim { display: block !important; }
+    .tv4am-context-panel { grid-column: auto; }
+  }
+}
+
+/*  ============================================================================ */
+/*  C8.1 - MOBILE HARDENING (tactile)                                            */
+/*  Appliqué uniquement aux appareils tactiles (pointer: coarse).                */
+/*  ============================================================================ */
+@media (pointer: coarse) {
+  /* Momentum scroll iOS sur les zones défilantes */
+  .tv4am-playlist-drawer__list,
+  .tv4am-context-panel__content,
+  .transcriptions {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Supprime le délai de tap / double-tap zoom sur les contrôles */
+  .tv4am-layout button,
+  .tv4am-playlist-drawer__item,
+  .tv4am-engagement__like,
+  .overlay-link {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -1,0 +1,424 @@
+/*  ============================================================================ */
+/*  tv4am-player - ChaptersV24 (lot C2.1) */
+/*  ============================================================================ */
+
+.tv4am-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &--empty {
+    color: var(--p-text-muted);
+    font-size: var(--p-text-sm);
+    padding: var(--p-space-4);
+    text-align: center;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--p-space-3);
+    padding: var(--p-space-2);
+    background: transparent;
+    border: 0;
+    border-radius: var(--p-radius-md);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: var(--p-text);
+    position: relative;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+
+    &:hover { background: var(--p-accent-soft); }
+
+    &.is-active {
+      background: var(--p-accent-soft);
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        bottom: 8px;
+        width: 3px;
+        background: var(--p-accent);
+        border-radius: 2px;
+      }
+    }
+
+    &.is-past .tv4am-chapters__num,
+    &.is-past .tv4am-chapters__time {
+      color: var(--p-text-subtle);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  &__num {
+    flex: 0 0 auto;
+    width: 22px;
+    text-align: right;
+    font-size: var(--p-text-xs);
+    color: var(--p-text-subtle);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+
+  &__thumb {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 54px;
+    border-radius: var(--p-radius-sm);
+    overflow: hidden;
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.08);
+  }
+
+  &__thumb-time {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    font-size: 10px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  &__time {
+    flex: 0 0 auto;
+    width: 56px;
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-semibold);
+    color: var(--p-accent);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 2px;
+  }
+
+  &__title {
+    display: block;
+    font-size: var(--p-text-sm);
+    font-weight: var(--p-weight-medium);
+    color: var(--p-text);
+    line-height: 1.35;
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--p-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__meta-now {
+    color: var(--p-accent);
+    font-weight: var(--p-weight-medium);
+  }
+
+  &__bar {
+    display: block;
+    height: 3px;
+    background: rgba(57, 84, 99, 0.15);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+    max-width: 240px;
+
+    > span {
+      display: block;
+      height: 100%;
+      background: var(--p-accent);
+      border-radius: 2px;
+      transition: width var(--p-duration-base) linear;
+    }
+  }
+}
+
+
+/*  ============================================================================ */
+/*  tv4am-player - TranscriptV24 (lot C2.1) */
+/*  ============================================================================ */
+
+.tv4am-transcript {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  &--empty {
+    color: var(--p-text-muted);
+    font-size: var(--p-text-sm);
+    padding: var(--p-space-4);
+    text-align: center;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-2);
+    margin-bottom: var(--p-space-3);
+    flex-wrap: wrap;
+  }
+
+  &__search {
+    position: relative;
+    flex: 1 1 220px;
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-2);
+    background: var(--p-surface-elevated);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-md);
+    padding: 7px 12px;
+
+    svg:first-of-type {
+      width: 15px;
+      height: 15px;
+      color: var(--p-text-muted);
+      flex: 0 0 auto;
+    }
+
+    input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: var(--p-text-sm);
+      color: var(--p-text);
+
+      &::placeholder { color: var(--p-text-muted); }
+
+      /*  C2.1.5: hide native search clear button (would duplicate ours). */
+      &::-webkit-search-cancel-button,
+      &::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+      &::-ms-clear,
+      &::-ms-reveal { display: none; width: 0; height: 0; }
+    }
+
+    &:focus-within { border-color: var(--p-accent); }
+  }
+
+  &__search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: var(--p-text-muted);
+    cursor: pointer;
+
+    svg { width: 12px; height: 12px; }
+
+    &:hover { background: var(--p-border); color: var(--p-text); }
+  }
+
+  &__autoscroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--p-text-xs);
+    color: var(--p-text-muted);
+    cursor: pointer;
+    user-select: none;
+
+    input { accent-color: var(--p-accent); }
+  }
+
+  &__export-wrap {
+    position: relative;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: transparent;
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-md);
+    color: var(--p-text-muted);
+    font-family: inherit;
+    font-size: var(--p-text-xs);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+
+    svg { width: 14px; height: 14px; }
+
+    &:hover {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+
+    &[aria-expanded="true"] {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+  }
+
+  &__export-menu {
+    position: absolute;
+    bottom: calc(100% + 4px);   /* opens upward to avoid player clipping */
+    right: 0;
+    min-width: 200px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-md);
+    box-shadow: var(--p-elev-3);
+    padding: 4px;
+    z-index: var(--p-z-modal);
+    display: flex;
+    flex-direction: column;
+
+    button {
+      background: transparent;
+      border: 0;
+      padding: 8px 12px;
+      border-radius: var(--p-radius-sm);
+      font-family: inherit;
+      font-size: var(--p-text-sm);
+      color: var(--p-text);
+      text-align: left;
+      cursor: pointer;
+
+      &:hover { background: var(--p-accent-soft); }
+      &:focus-visible {
+        outline: var(--p-focus-width) solid var(--p-focus-ring);
+        outline-offset: var(--p-focus-offset);
+      }
+    }
+  }
+
+  &__meta {
+    font-size: var(--p-text-xs);
+    color: var(--p-text-muted);
+    margin-bottom: var(--p-space-2);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /*  C2.1.6: max-height removed. Height is now driven uniformly by
+        --p-panel-max-h on the parent .tv4am-context-panel__content
+        (which also applies overflow-y: auto). This way every tab
+        (Transcript, Index, Documents, etc.) shares the same height
+        bound, so the panel doesn't grow taller for Transcript than for
+        Index. The internal auto-scroll still tracks the active line. */
+    /*  Reclaim a hair of horizontal room by tightening the right padding,
+        since the scrollbar sits on the parent now. */
+    padding-right: 2px;
+  }
+
+  /*  C2.1.4 bonus: discreet "Début" / "Fin" markers around the transcript list.
+      Centered horizontal label with very thin dividers on both sides.
+      Hidden when a search is active (rendered conditionally in JS). */
+  &__bound {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--p-text-subtle);
+    font-weight: var(--p-weight-medium);
+    user-select: none;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--p-border);
+    }
+  }
+
+  &__line {
+    display: flex;
+    gap: 10px;                                 /* C2.1.3: was --p-space-2 (=8px) */
+    padding: 2px 8px;                          /* C2.1.3: was 4px 8px */
+    background: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--p-text);
+    position: relative;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+
+    &:hover { background: var(--p-accent-soft); }
+
+    &.is-active {
+      background: var(--p-accent-soft);
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2px;                              /* C2.1.3: matches new tight padding */
+        bottom: 2px;
+        width: 2px;
+        background: var(--p-accent);
+        border-radius: 1px;
+      }
+
+      .tv4am-transcript__text {
+        font-weight: var(--p-weight-medium);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  &__time {
+    flex: 0 0 auto;
+    width: 44px;                               /* C2.1.1: was 48px */
+    font-size: 11.5px;                         /* C2.1.1: was --p-text-xs */
+    color: var(--p-accent);
+    font-weight: var(--p-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+  }
+
+  &__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;                           /* C2.1.1: was 13.5px */
+    line-height: 1.4;                          /* C2.1.1: was 1.5 */
+  }
+
+  &__mark {
+    background: rgba(57, 84, 99, 0.20);
+    color: var(--p-accent);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+}

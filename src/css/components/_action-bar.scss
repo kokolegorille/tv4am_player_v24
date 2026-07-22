@@ -1,0 +1,308 @@
+/*  ============================================================================ */
+/*  tv4am-player - ActionBar (v24, lot C1.3) */
+/*  ============================================================================ */
+/*  */
+/*  CHANGE IN LOT C1.3 */
+/*    - Language dropdown menu opens UPWARD (bottom: 100%) instead of downward. */
+/*      The player root has overflow:hidden for the "imbrication parfaite", */
+/*      so a downward menu was clipped. Opening upward keeps it inside the */
+/*      visible area (above the action bar, over the video). */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-3);
+  height: var(--p-action-bar-h);
+  padding: 0 var(--p-space-4);
+  background: var(--p-surface);
+  border-top: 1px solid var(--p-border);
+  font-family: var(--p-font-ui);
+  font-size: var(--p-text-sm);
+  color: var(--p-text);
+  position: relative;       /* anchor for upward dropdowns */
+
+  &[dir="rtl"] {
+    direction: rtl;
+  }
+
+  &__left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-3);
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: visible;       /* allow dropdowns to escape upward */
+  }
+
+  &__right {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-1);
+    flex-shrink: 0;
+  }
+
+  &__tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--p-radius-md);
+    color: var(--p-text-muted);
+    cursor: pointer;
+    transition: background var(--p-duration-fast) var(--p-ease-out),
+                border-color var(--p-duration-fast) var(--p-ease-out),
+                color var(--p-duration-fast) var(--p-ease-out);
+
+    svg { width: 16px; height: 16px; }
+
+    &:hover {
+      background: var(--p-accent-soft);
+      border-color: var(--p-border);
+      color: var(--p-text);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+
+    &--active {
+      background: var(--p-accent);
+      border-color: var(--p-accent);
+      color: var(--p-text-on-accent);
+
+      &:hover {
+        background: var(--p-accent-hover);
+        border-color: var(--p-accent-hover);
+        color: var(--p-text-on-accent);
+      }
+    }
+  }
+
+  &__connection {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: var(--p-space-2);
+    width: 10px;
+    height: 10px;
+    cursor: help;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--p-text-subtle);
+      transition: background var(--p-duration-base) var(--p-ease-out);
+    }
+
+    &--connected::after    { background: #16A34A; }
+    &--reconnecting::after { background: var(--p-state-upcoming); }
+    &--disconnected::after { background: var(--p-text-subtle); }
+  }
+}
+
+/*  ============================================================================ */
+/*  LanguageSelector - pills mode */
+/*  ============================================================================ */
+
+.tv4am-lang-pills {
+  display: inline-flex;
+  gap: var(--p-space-1);
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.tv4am-lang-pill {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-pill);
+  color: var(--p-text-muted);
+  font-family: inherit;
+  font-size: var(--p-text-xs);
+  font-weight: var(--p-weight-medium);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: var(--p-letter-wide);
+  transition: background var(--p-duration-fast) var(--p-ease-out),
+              color var(--p-duration-fast) var(--p-ease-out),
+              border-color var(--p-duration-fast) var(--p-ease-out);
+
+  &:hover {
+    background: var(--p-accent-soft);
+    color: var(--p-text);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+
+  &--active {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-text-on-accent);
+
+    &:hover {
+      background: var(--p-accent-hover);
+      border-color: var(--p-accent-hover);
+      color: var(--p-text-on-accent);
+    }
+  }
+}
+
+/*  ============================================================================ */
+/*  LanguageSelector - dropdown mode (opens UPWARD) */
+/*  ============================================================================ */
+
+.tv4am-lang-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.tv4am-lang-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-2);
+  padding: var(--p-space-2) var(--p-space-3);
+  background: transparent;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-pill);
+  color: var(--p-text);
+  font-family: inherit;
+  font-size: var(--p-text-sm);
+  font-weight: var(--p-weight-medium);
+  cursor: pointer;
+  transition: border-color var(--p-duration-fast) var(--p-ease-out),
+              background var(--p-duration-fast) var(--p-ease-out);
+
+  &:hover {
+    border-color: var(--p-border-strong);
+    background: var(--p-accent-soft);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: var(--p-text-muted);
+    flex-shrink: 0;
+  }
+}
+
+.tv4am-lang-dropdown__menu {
+  position: absolute;
+  /*  OPENS UPWARD - sits above the trigger, over the video area, */
+  /*  so the player-root overflow:hidden never clips it.          */
+  bottom: calc(100% + 4px);
+  top: auto;
+  left: 0;
+  min-width: 160px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  box-shadow: var(--p-elev-3);
+  padding: var(--p-space-1);
+  z-index: var(--p-z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+
+  /*  C2.1.1: force explicit text color to defeat any RTL/legacy/client rule
+      that may turn the text invisible (the reported "white on white" bug
+      in AR). Both light and dark themes resolve --p-text to a high-contrast
+      value against --p-surface, so this is always safe. */
+  color: var(--p-text);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity var(--p-duration-fast) var(--p-ease-out),
+              transform var(--p-duration-fast) var(--p-ease-out),
+              visibility 0s linear var(--p-duration-fast);
+
+  &[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity var(--p-duration-fast) var(--p-ease-out),
+                transform var(--p-duration-fast) var(--p-ease-out);
+  }
+}
+
+.tv4am-lang-dropdown__option {
+  padding: var(--p-space-2) var(--p-space-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--p-radius-sm);
+  /*  C2.1.1: explicit color, with !important as a defensive measure against
+      any client-injected legacy CSS that could override this. The dropdown
+      visibility was breaking in RTL on some clients - this guarantees text
+      remains readable on every theme/dir combination. */
+  color: var(--p-text) !important;
+  font-family: inherit;
+  font-size: var(--p-text-sm);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-3);
+
+  &:hover {
+    background: var(--p-accent-soft);
+  }
+
+  &--active {
+    background: var(--p-accent-soft);
+    color: var(--p-accent) !important;
+    font-weight: var(--p-weight-medium);
+  }
+
+  &--active::after {
+    content: "✓";
+    color: var(--p-accent);
+    font-weight: var(--p-weight-semibold);
+  }
+}
+
+/*  C2.1.1: RTL-specific adjustments for the language dropdown.
+    Without these, the option text stays left-aligned in RTL which looks
+    odd, and the "✓" badge ends up on the wrong side. */
+[dir="rtl"] {
+  .tv4am-lang-dropdown__menu {
+    left: auto;
+    right: 0;
+  }
+  .tv4am-lang-dropdown__option {
+    text-align: right;
+    /*  flex-direction: row-reverse keeps the checkmark on the leading edge */
+    flex-direction: row-reverse;
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Compact action bar */
+/*  ---------------------------------------------------------------------------- */
+
+@container tv4am-player (max-width: 700px) {
+  .tv4am-action-bar {
+    padding: 0 var(--p-space-3);
+  }
+}

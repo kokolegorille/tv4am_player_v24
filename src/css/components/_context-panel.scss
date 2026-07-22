@@ -1,0 +1,299 @@
+/*  ============================================================================ */
+/*  tv4am-player - ContextPanel (v24, lot C1.1) */
+/*  ============================================================================ */
+/*  */
+/*  CHANGES IN LOT C1.1 */
+/*    - Active tab underline: now uses border-bottom on the strip wrapper */
+/*      (acting as the "rail") with a positioned ::after on the active tab. */
+/*      Position calculated to ALWAYS be visible regardless of parent overflow. */
+/*    - Pattern hybrid: scroll mode triggered by @media (pointer: coarse), */
+/*      not by container width. Wide touch screens get scroll mode too. */
+/*    - Visual rail under the tab strip even without active tab (for clarity). */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-context-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--p-surface);
+  border-top: 1px solid var(--p-border);
+
+  /*  ---- Tabs strip --------------------------------------------------------- */
+
+  &__tabs {
+    display: flex;
+    align-items: stretch;
+    gap: var(--p-space-6);
+    padding: var(--p-space-4) var(--p-space-5) 0;
+    flex: 0 0 auto;
+    position: relative;
+    border-bottom: 1px solid var(--p-border);
+  }
+
+  &__tabs-wrap {
+    display: inline-flex;
+    align-items: stretch;
+    gap: var(--p-space-6);
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /*  ---- Section label tab (TED-style, underline accent) ------------------- */
+
+  &__tab {
+    background: transparent;
+    border: 0;
+    padding: var(--p-space-1) 0 calc(var(--p-space-3) - 1px);
+    margin: 0;
+    font-family: inherit;
+    font-size: var(--p-text-sm);
+    font-weight: var(--p-weight-medium);
+    color: var(--p-text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: color var(--p-duration-fast) var(--p-ease-out);
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+
+    /*  Reserve space for the bottom border so layout doesn't shift on activation */
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;  /* overlap the strip border-bottom by 1px */
+
+    &:hover {
+      color: var(--p-text);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+      border-radius: var(--p-radius-sm);
+    }
+
+    &--active {
+      color: var(--p-text);
+      border-bottom-color: var(--p-accent);
+      font-weight: var(--p-weight-semibold);
+    }
+
+    &-count {
+      color: var(--p-text-subtle);
+      font-weight: var(--p-weight-regular);
+      margin-left: var(--p-space-1);
+      font-size: var(--p-text-xs);
+    }
+  }
+
+  /*  ---- Spacer (right side actions area) ---------------------------------- */
+
+  &__spacer {
+    flex: 1 1 auto;
+  }
+
+  /*  ---- Right-side action buttons ----------------------------------------- */
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-1);
+    padding: var(--p-space-1) var(--p-space-2);
+    background: transparent;
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-sm);
+    color: var(--p-text-muted);
+    font-family: inherit;
+    font-size: var(--p-text-xs);
+    cursor: pointer;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+    flex-shrink: 0;
+    align-self: center;
+    margin-bottom: var(--p-space-2);
+
+    svg { width: 14px; height: 14px; }
+
+    &:hover {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  /*  ---- "More" menu trigger (overflow pattern, mouse mode) ---------------- */
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-sm);
+    color: var(--p-text-muted);
+    cursor: pointer;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+    margin-left: var(--p-space-3);
+    margin-bottom: var(--p-space-2);
+    flex-shrink: 0;
+    align-self: center;
+
+    svg { width: 16px; height: 16px; }
+
+    &:hover {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+
+    &[aria-expanded="true"] {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+  }
+
+  &__more-menu {
+    position: absolute;
+    top: calc(100% - 6px);
+    right: var(--p-space-5);
+    min-width: 180px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-md);
+    box-shadow: var(--p-elev-2);
+    padding: var(--p-space-1);
+    z-index: var(--p-z-tooltip);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity var(--p-duration-fast) var(--p-ease-out),
+                transform var(--p-duration-fast) var(--p-ease-out),
+                visibility 0s linear var(--p-duration-fast);
+
+    &[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity var(--p-duration-fast) var(--p-ease-out),
+                  transform var(--p-duration-fast) var(--p-ease-out);
+    }
+  }
+
+  &__more-option {
+    padding: var(--p-space-2) var(--p-space-3);
+    background: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-text);
+    font-family: inherit;
+    font-size: var(--p-text-sm);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--p-space-3);
+
+    &:hover { background: var(--p-accent-soft); }
+
+    &--active {
+      background: var(--p-accent-soft);
+      color: var(--p-accent);
+      font-weight: var(--p-weight-medium);
+    }
+
+    &-count {
+      color: var(--p-text-subtle);
+      font-weight: var(--p-weight-regular);
+      font-size: var(--p-text-xs);
+    }
+  }
+
+  /*  ---- Body (visible only when expanded) --------------------------------- */
+
+  &__body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height var(--p-duration-slow) var(--p-ease-out);
+  }
+
+  &[data-open="true"] &__body {
+    max-height: var(--p-panel-max-h);
+  }
+
+  &__content {
+    padding: var(--p-space-4) var(--p-space-5);
+    min-height: var(--p-panel-min-h);
+    max-height: var(--p-panel-max-h);
+    overflow-y: auto;
+  }
+
+  &__empty {
+    padding: var(--p-space-6);
+    text-align: center;
+    color: var(--p-text-muted);
+    font-size: var(--p-text-sm);
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Pointer coarse mode (touch) - tabs scroll horizontally with edge fade */
+/*  Pattern C hybrid: scroll on touch, "more" menu on mouse */
+/*  ---------------------------------------------------------------------------- */
+
+@media (pointer: coarse) {
+  .tv4am-context-panel {
+
+    &__tabs {
+      gap: var(--p-space-5);
+      padding: var(--p-space-3) var(--p-space-4) 0;
+    }
+
+    &__tabs-wrap {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar { display: none; }
+
+      mask-image: linear-gradient(to right,
+                  transparent 0,
+                  black var(--p-space-3),
+                  black calc(100% - var(--p-space-3)),
+                  transparent 100%);
+      -webkit-mask-image: linear-gradient(to right,
+                  transparent 0,
+                  black var(--p-space-3),
+                  black calc(100% - var(--p-space-3)),
+                  transparent 100%);
+    }
+
+    &__more,
+    &__more-menu {
+      display: none !important;
+    }
+
+    &__content {
+      padding: var(--p-space-3) var(--p-space-4);
+    }
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Hidden panel mode - master toggle from action bar button */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-layout[data-panel-hidden="true"] .tv4am-context-panel {
+  display: none;
+}

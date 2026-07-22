@@ -1,0 +1,77 @@
+/*  ============================================================================ */
+/*  tv4am-player - Discreet Scrollbars (v24, lot C1) */
+/*  ============================================================================ */
+/*  */
+/*  PURPOSE */
+/*    Apple-style scrollbars: invisible by default, visible only on hover or */
+/*    when the user is actively scrolling. */
+/*  */
+/*    The host page's scrollbars are NOT touched. Only scrollable areas */
+/*    INSIDE the player root get this treatment. */
+/*  */
+/*  CROSS-BROWSER */
+/*    Firefox uses `scrollbar-width` and `scrollbar-color`. */
+/*    Webkit uses `::-webkit-scrollbar*` pseudo-elements. */
+/*    Both are applied so the result is consistent. */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-player-root {
+
+  /*  Firefox - thin and color */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--p-scrollbar-thumb) var(--p-scrollbar-track);
+  }
+
+  /*  Webkit (Chrome, Safari, Edge) */
+  *::-webkit-scrollbar {
+    width: var(--p-scrollbar-w);
+    height: var(--p-scrollbar-w);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--p-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--p-scrollbar-thumb);
+    border-radius: 4px;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+  }
+
+  /*  Show on hover of scrollable element */
+  *:hover::-webkit-scrollbar-thumb {
+    background: var(--p-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--p-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background: var(--p-scrollbar-thumb-active);
+  }
+
+  /*  Firefox does not have a hover state for scrollbar, but can use */
+  /*  the parent hover to bump opacity via a different approach. */
+  /*  Best we can do: keep it thin and let the user discover via interaction. */
+
+  /*  Hide scrollbar arrow buttons completely */
+  *::-webkit-scrollbar-button {
+    display: none;
+  }
+}
+
+/*  Specific opt-out classes for elements that should NEVER show scrollbars */
+/*  Used by horizontal scrolling tab strips, category pills strips, etc. */
+.tv4am-no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+
+  &::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}

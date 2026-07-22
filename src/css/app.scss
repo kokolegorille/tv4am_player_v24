@@ -1,0 +1,57 @@
+/*  ============================================================================ */
+/*  tv4am-player - App Bootstrap (v24) */
+/*  C7.3: @use migration FIXED. */
+/*  @use derives an automatic namespace from each filename. Two files named */
+/*  "layout" (components/layout AND ./layout) collided on the "layout" */
+/*  namespace. Fixed by giving each an explicit distinct alias via `as`. */
+/*  Since no SCSS file shares Sass symbols ($vars/mixins/functions) with */
+/*  another (everything uses CSS custom properties), the namespaces are */
+/*  never actually referenced - the aliases just need to be unique. */
+/*  ============================================================================ */
+
+/*  1. Design system foundation */
+@use "./tokens";
+
+/*  1b. Client-theme variables (C4.1) - rebrand by overriding --client-* */
+@use "./components/client-theme";
+
+/*  2. Temporary legacy shim (DELETE WHEN MIGRATION COMPLETE) */
+@use "./legacy-shim";
+
+/*  3. Fonts */
+@use "./fonts";
+
+/*  4. v24 components */
+@use "./components/scrollbars";
+@use "./components/layout" as components-layout;
+@use "./components/header-bar";
+@use "./components/action-bar";
+@use "./components/disclaimer-bar";
+@use "./components/playlist-drawer";
+@use "./components/context-panel";
+@use "./components/states";
+
+/*  4b. v24 context panel content (C2.1) */
+@use "./components/index";
+@use "./components/speakers";
+@use "./components/chapters-transcript";
+@use "./components/documents";
+
+/*  4c. v24 multi-cam (C3.1) */
+@use "./components/camera-selector";
+@use "./components/camera-indicator";
+
+/*  4d. error boundary fallback (C4.2) */
+@use "./components/error-boundary";
+
+/*  5. Legacy layout (root-level, distinct from components/layout above) */
+@use "./layout" as root-layout;
+
+/*  6. Legacy component styles */
+@use "./styles";
+
+/*  7. Legacy overlays */
+@use "./overlays";
+
+/*  8. Per-event client theme */
+@use "./clientStyles";

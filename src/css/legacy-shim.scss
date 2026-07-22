@@ -1,0 +1,57 @@
+/*  ============================================================================ */
+/*  tv4am-player - Legacy Compatibility Shim */
+/*  ============================================================================ */
+/*  */
+/*  PURPOSE */
+/*    Maps legacy CSS variable names (used in v23 components) to the new v24 */
+/*    token system. Allows incremental migration without breaking v23. */
+/*  */
+/*  LIFECYCLE */
+/*    This file is TEMPORARY. Delete it once all components reference v24 */
+/*    tokens directly (end of lot E). */
+/*  */
+/*  LOAD ORDER */
+/*    1. tokens.scss            <- defines --p-* variables */
+/*    2. legacy-shim.scss       <- maps old names to new ones (this file) */
+/*    3. fonts.scss */
+/*    4. styles.scss            <- components, can use old or new names */
+/*    5. clientStyles.scss      <- per-event 4-line override */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-player-root {
+
+  /*  --- Originally defined in clientStyles.scss ------------------------------ */
+  --active:           var(--p-accent);
+  --active-rgb:       var(--p-accent-rgb);
+  --background:       var(--p-surface);
+  --backgroundclient: var(--p-surface-elevated);
+  --text:             var(--p-text);
+  --text-primary:     var(--p-text);
+  --text-active:      var(--p-text-on-accent);
+  --text-important:   var(--p-state-upcoming);
+  --link-primary:     var(--p-text);
+  --hover:            var(--p-accent-hover);
+  --hoverc:           var(--p-accent-soft);
+  --padding:          var(--p-space-4);
+
+  /*  --- Originally defined in overlays.scss ---------------------------------- */
+  --ov-active:        var(--p-accent);
+  --ov-color:         var(--p-text-inverse);
+  --ov-link-color:    var(--p-text-muted);
+  --ov-padding:       var(--p-space-2);
+  --ov-gap:           var(--p-space-2);
+  --ov-opacity:       92%;
+  --ov-z-index:       var(--p-z-overlay);
+  --overlay-bg:       rgba(var(--p-accent-rgb), 0.6);
+  --overlay-border:   var(--p-border-strong);
+  --overlay-color:    var(--p-text-inverse);
+  --overlay-hover-bg: rgba(var(--p-accent-rgb), 0.8);
+  --overlay-shadow:   rgba(0, 0, 0, 0.3);
+
+  /*  --- Originally defined in styles.scss (legacy custom values) ------------- */
+  --details-width:    7rem;
+  --fixed-height:     800px;
+  --star-active:      #FFD700;
+  --star-inactive:    color-mix(in srgb, currentColor 60%, transparent);
+}

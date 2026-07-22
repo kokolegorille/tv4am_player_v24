@@ -1,0 +1,294 @@
+/*  ============================================================================ */
+/*  tv4am-player - HeaderBar (v24, lot C1.3) */
+/*  ============================================================================ */
+/*  */
+/*  CHANGE IN LOT C1.3 */
+/*    - Added .tv4am-header-bar__quality badge style (e.g. "1080p"). */
+/*      Subtle, sits between the status badge and the date in the hover header. */
+/*  */
+/*  ============================================================================ */
+
+/*  ---------------------------------------------------------------------------- */
+/*  Variant: HOVER OVERLAY (default) */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-header-bar--hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--p-space-4) var(--p-space-4) var(--p-space-8);
+  background: var(--p-overlay-top-gradient);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--p-space-3);
+  color: var(--p-text-inverse);
+  z-index: 5;
+
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--p-duration-base) var(--p-ease-out),
+              transform var(--p-duration-base) var(--p-ease-out);
+  pointer-events: none;
+
+  > * { pointer-events: none; }
+}
+
+.tv4am-layout__stage[data-hover-active="true"] .tv4am-header-bar--hover {
+  opacity: 1;
+  transform: translateY(0);
+  > * { pointer-events: auto; }
+}
+
+.tv4am-header-bar--hover {
+  &[dir="rtl"] { direction: rtl; }
+
+  .tv4am-header-bar__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--p-weight-medium);
+    font-size: var(--p-text-base);
+    color: var(--p-text-inverse);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+
+  .tv4am-header-bar__meta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-2);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--p-text-xs);
+  }
+
+  .tv4am-header-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-1);
+    padding: 2px var(--p-space-2);
+    border-radius: var(--p-radius-pill);
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    letter-spacing: var(--p-letter-wide);
+    text-transform: uppercase;
+    line-height: 1;
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    &[data-state="live"] {
+      background: var(--p-state-live);
+      color: white;
+      &::before { background: white; animation: tv4am-pulse 2s var(--p-ease-inout) infinite; }
+    }
+    &[data-state="upcoming"] {
+      background: var(--p-state-upcoming);
+      color: var(--p-text);
+      &::before { background: var(--p-text); }
+    }
+    &[data-state="vod"] {
+      background: rgba(255, 255, 255, 0.20);
+      color: white;
+    }
+  }
+
+  /*  Quality badge - subtle, glassy */
+  .tv4am-header-bar__quality {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--p-space-2);
+    border-radius: var(--p-radius-pill);
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+    backdrop-filter: blur(8px);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tv4am-header-bar__date {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Variant: PERMANENT BAR */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-header-bar--permanent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-3);
+  height: var(--p-header-bar-h);
+  padding: 0 var(--p-space-4);
+  background: var(--p-surface-elevated);
+  border-bottom: 1px solid var(--p-border);
+  font-size: var(--p-text-sm);
+  color: var(--p-text);
+
+  &[dir="rtl"] { direction: rtl; }
+
+  .tv4am-header-bar__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--p-weight-medium);
+    color: var(--p-text);
+  }
+
+  .tv4am-header-bar__meta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-3);
+    color: var(--p-text-muted);
+    font-size: var(--p-text-xs);
+  }
+
+  .tv4am-header-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-1);
+    padding: 2px var(--p-space-2);
+    border-radius: var(--p-radius-pill);
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    letter-spacing: var(--p-letter-wide);
+    text-transform: uppercase;
+    line-height: 1;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    &[data-state="live"] {
+      background: var(--p-state-live-soft);
+      color: var(--p-state-live);
+      &::before { animation: tv4am-pulse 2s var(--p-ease-inout) infinite; }
+    }
+    &[data-state="upcoming"] {
+      background: var(--p-state-upcoming-soft);
+      color: var(--p-state-upcoming);
+    }
+    &[data-state="vod"] {
+      background: var(--p-state-vod-soft);
+      color: var(--p-state-vod);
+    }
+  }
+
+  .tv4am-header-bar__quality {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--p-space-2);
+    border-radius: var(--p-radius-pill);
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    line-height: 1;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    color: var(--p-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tv4am-header-bar__date {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes tv4am-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes tv4am-pulse {
+    0%, 100% { opacity: 1; }
+  }
+}
+
+@container tv4am-player (max-width: 600px) {
+  .tv4am-header-bar--permanent {
+    padding: 0 var(--p-space-3);
+    .tv4am-header-bar__date { display: none; }
+  }
+  .tv4am-header-bar--hover {
+    padding: var(--p-space-3) var(--p-space-3) var(--p-space-6);
+    .tv4am-header-bar__date { display: none; }
+  }
+}
+
+/* C8.0: engagement (vues + likes), affiché dans le cluster meta à côté du
+   badge statut. Style pill sobre cohérent avec le badge, adapté aux
+   environnements corporate/bancaires. Ne s'affiche que si configuré. */
+.tv4am-engagement {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &__views,
+  &__like {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--p-radius-pill, 999px);
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.92);
+    font-family: var(--p-font-ui);
+    font-size: var(--p-text-xs, 11px);
+    font-weight: var(--p-weight-medium, 500);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    svg { flex: 0 0 auto; opacity: 0.85; }
+  }
+
+  &__like {
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    &--active {
+      background: var(--client-accent, #56CDF5);
+      border-color: var(--client-accent, #56CDF5);
+      color: #0B1220;
+      svg { opacity: 1; }
+    }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .tv4am-engagement__views,
+  .tv4am-engagement__like {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,281 @@
+/*  ============================================================================ */
+/*  tv4am-player - PlaylistDrawer (v24, lot C1.1) */
+/*  ============================================================================ */
+/*  */
+/*  CHANGES IN LOT C1.1 */
+/*    - Bottom sheet now triggered by EITHER @container query OR @media */
+/*      query, whichever fires first. Belt and suspenders against environments */
+/*      where container queries are flaky. */
+/*    - Bottom sheet height: 80% (was 70%, validated by 4AM team). */
+/*    - Close button z-index increased so it's never hidden under the handle. */
+/*    - In compact mode the close button is moved up so the handle doesn't */
+/*      overlap it. */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-playlist-drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--p-space-4);
+    border-bottom: 1px solid var(--p-border);
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 2;  /* above the handle on bottom sheet */
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-2);
+    font-size: var(--p-text-base);
+    font-weight: var(--p-weight-semibold);
+    color: var(--p-text);
+    margin: 0;
+  }
+
+  &__count {
+    background: var(--p-accent-soft);
+    color: var(--p-accent);
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    padding: 1px var(--p-space-2);
+    border-radius: var(--p-radius-pill);
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-md);
+    color: var(--p-text-muted);
+    cursor: pointer;
+    transition: background var(--p-duration-fast) var(--p-ease-out),
+                color var(--p-duration-fast) var(--p-ease-out);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;  /* always above handle and any header content */
+
+    svg { width: 16px; height: 16px; pointer-events: none; }
+
+    &:hover {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+
+    &:focus-visible {
+      outline: var(--p-focus-width) solid var(--p-focus-ring);
+      outline-offset: var(--p-focus-offset);
+    }
+  }
+
+  &__categories {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--p-space-2);
+    padding: var(--p-space-3) var(--p-space-4);
+    border-bottom: 1px solid var(--p-border);
+    flex: 0 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__category {
+    padding: var(--p-space-1) var(--p-space-3);
+    background: transparent;
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-pill);
+    color: var(--p-text-muted);
+    font-size: var(--p-text-sm);
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background var(--p-duration-fast) var(--p-ease-out),
+                color var(--p-duration-fast) var(--p-ease-out),
+                border-color var(--p-duration-fast) var(--p-ease-out);
+
+    &:hover {
+      background: var(--p-accent-soft);
+      color: var(--p-text);
+    }
+
+    &--active {
+      background: var(--p-accent);
+      border-color: var(--p-accent);
+      color: var(--p-text-on-accent);
+
+      &:hover {
+        background: var(--p-accent-hover);
+        border-color: var(--p-accent-hover);
+        color: var(--p-text-on-accent);
+      }
+    }
+  }
+
+  &__list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--p-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-1);
+  }
+
+  &__empty {
+    padding: var(--p-space-8) var(--p-space-4);
+    text-align: center;
+    color: var(--p-text-muted);
+    font-size: var(--p-text-sm);
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Element card (one playlist item) */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-playlist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-3);
+  padding: var(--p-space-2) var(--p-space-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--p-radius-md);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--p-text);
+  transition: background var(--p-duration-fast) var(--p-ease-out),
+              border-color var(--p-duration-fast) var(--p-ease-out);
+
+  &:hover {
+    background: var(--p-accent-soft);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+
+  &--active {
+    background: var(--p-accent-soft);
+    border-color: var(--p-accent);
+  }
+
+  &__thumb {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 36px;
+    background: var(--p-surface-elevated);
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--p-radius-sm);
+    position: relative;
+    overflow: hidden;
+
+    &--default::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid rgba(255, 255, 255, 0.85);
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--p-text-sm);
+    font-weight: var(--p-weight-medium);
+    color: var(--p-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: var(--p-line-tight);
+  }
+
+  &__subtitle {
+    margin-top: 2px;
+    font-size: var(--p-text-xs);
+    color: var(--p-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: var(--p-weight-regular);
+  }
+
+  &__meta {
+    margin-top: 2px;
+    font-size: var(--p-text-xs);
+    color: var(--p-text-subtle);
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__badge {
+    flex: 0 0 auto;
+    padding: 2px var(--p-space-2);
+    border-radius: var(--p-radius-pill);
+    font-size: 10px;
+    font-weight: var(--p-weight-medium);
+    letter-spacing: var(--p-letter-wide);
+    text-transform: uppercase;
+    line-height: 1.4;
+
+    &[data-state="live"] {
+      background: var(--p-state-live-soft);
+      color: var(--p-state-live);
+    }
+
+    &[data-state="upcoming"] {
+      background: var(--p-state-upcoming-soft);
+      color: var(--p-state-upcoming);
+    }
+
+    &[data-state="vod"] {
+      background: var(--p-state-vod-soft);
+      color: var(--p-state-vod);
+    }
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Bottom sheet adjustments for compact mode */
+/*  Triggered by EITHER @container query (preferred) OR @media query (fallback) */
+/*  ---------------------------------------------------------------------------- */
+
+/*  C1.5: pure @container - the @media (max-width) fallback was removed */
+/*  because in embed contexts the viewport width is irrelevant; only the */
+/*  player container width matters. */
+@container tv4am-player (max-width: 700px) {
+  .tv4am-playlist-drawer {
+    /*  Move header content down so the bottom-sheet handle doesn't overlap it */
+    &__header { padding-top: calc(var(--p-space-4) + 8px); }
+  }
+}

@@ -1,0 +1,278 @@
+/*  ============================================================================ */
+/*  tv4am-player - Design Tokens v24 (Lot C1) */
+/*  ============================================================================ */
+/*  */
+/*  PURPOSE */
+/*    Canonical design system tokens for the v24 player. Every component must */
+/*    reference variables from this file. No hex literals in component styles. */
+/*  */
+/*  SCOPE */
+/*    Variables are scoped to `.tv4am-player-root` (and not to `:root`) to */
+/*    avoid clashing with the host page's CSS. The Web Component does not use */
+/*    shadow DOM (incompatible with JWPlayer), so this scoping is the only */
+/*    isolation barrier we have. */
+/*  */
+/*  PREFIX */
+/*    All variables use the `--p-` prefix (p for player). Do not introduce */
+/*    variables without this prefix. */
+/*  */
+/*  CUSTOMIZATION */
+/*    Per-event customization is done by overriding 4 variables only: */
+/*      --p-accent */
+/*      --p-accent-rgb */
+/*      --p-surface */
+/*      --p-font-ui */
+/*    See client-theme-template.scss for the canonical client theme file. */
+/*  */
+/*  CHANGES IN LOT C1 */
+/*    - Added scrollbar tokens for discreet visible-on-overflow behavior. */
+/*    - Added overlay gradient tokens for the YouTube-style hover header. */
+/*    - Tightened header bar height (used to be 40px, now 36px for slimmer feel). */
+/*    - Added container query thresholds as variables (kept consistent across components). */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-player-root {
+
+  /*  -------------------------------------------------------------------------- */
+  /*  1. CLIENT OVERRIDES */
+  /*  -------------------------------------------------------------------------- */
+  /*  These are the four variables an event-level theme should override. */
+  /*  Every other token in this file is computed from these. */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-accent:        #395463;
+  --p-accent-rgb:    57, 84, 99;
+  --p-surface:       #FFFFFF;
+  --p-font-ui:       "Inter", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /*  Computed from the accent. No need to override. */
+  --p-accent-hover:  color-mix(in srgb, var(--p-accent) 88%, white);
+  --p-accent-soft:   color-mix(in srgb, var(--p-accent) 12%, transparent);
+  --p-accent-text:   #FFFFFF;
+
+  /*  -------------------------------------------------------------------------- */
+  /*  2. SURFACES */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-surface-elevated: color-mix(in srgb, var(--p-surface) 96%, black);
+  --p-surface-overlay:  rgba(15, 23, 42, 0.78);
+  --p-surface-modal:    rgba(15, 23, 42, 0.92);
+  --p-surface-scrim:    rgba(0, 0, 0, 0.45);
+
+  /*  -------------------------------------------------------------------------- */
+  /*  3. TEXT */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-text:           #0F172A;
+  --p-text-muted:     #64748B;
+  --p-text-subtle:    #94A3B8;
+  --p-text-inverse:   #F8FAFC;
+  --p-text-on-accent: var(--p-accent-text);
+
+  /*  -------------------------------------------------------------------------- */
+  /*  4. SYSTEM STATES */
+  /*  -------------------------------------------------------------------------- */
+  /*  Universal colors. NOT customizable per client (conventional meaning). */
+  /*  Upcoming uses 4AM house light blue. */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-state-live:          #DC2626;
+  --p-state-live-soft:     rgba(220, 38, 38, 0.12);
+
+  --p-state-upcoming:      #56CDF5;
+  --p-state-upcoming-rgb:  86, 205, 245;
+  --p-state-upcoming-soft: rgba(86, 205, 245, 0.15);
+
+  --p-state-vod:           #475569;
+  --p-state-vod-soft:      rgba(71, 85, 105, 0.10);
+
+  /*  -------------------------------------------------------------------------- */
+  /*  5. BORDERS & FOCUS */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-border:        rgba(15, 23, 42, 0.08);
+  --p-border-strong: rgba(15, 23, 42, 0.18);
+  --p-focus-ring:    rgba(var(--p-accent-rgb), 0.55);
+  --p-focus-offset:  2px;
+  --p-focus-width:   2px;
+
+  /*  -------------------------------------------------------------------------- */
+  /*  6. RADII, SPACINGS, ELEVATIONS */
+  /*  -------------------------------------------------------------------------- */
+
+  /*  IMPORTANT - lot C1 refactor: */
+  /*  Only ONE radius applies to the player root. ALL inner blocks (header bar, */
+  /*  action bar, drawer, panel) have NO radius. The root has overflow: hidden */
+  /*  so inner blocks are visually clipped to the rounded corners of the root. */
+  /*  This is what makes the whole thing feel like ONE coherent block. */
+
+  --p-radius-xs:     2px;
+  --p-radius-sm:     4px;
+  --p-radius-md:     8px;
+  --p-radius-lg:     12px;
+  --p-radius-xl:     16px;
+  --p-radius-pill:   999px;
+  --p-radius-player: var(--p-radius-md);   /* the ONE radius applied to the root */
+
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-5: 20px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+  --p-space-10: 40px;
+  --p-space-12: 48px;
+
+  --p-elev-0: none;
+  --p-elev-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --p-elev-2: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --p-elev-3: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /*  -------------------------------------------------------------------------- */
+  /*  7. TYPOGRAPHY */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-text-xs:   11px;
+  --p-text-sm:   13px;
+  --p-text-base: 15px;
+  --p-text-md:   16px;
+  --p-text-lg:   17px;
+  --p-text-xl:   21px;
+  --p-text-2xl:  28px;
+
+  --p-line-tight: 1.25;
+  --p-line-base:  1.5;
+  --p-line-loose: 1.7;
+
+  --p-weight-regular:  400;
+  --p-weight-medium:   500;
+  --p-weight-semibold: 600;
+
+  --p-letter-tight: -0.01em;
+  --p-letter-base:  0;
+  --p-letter-wide:  0.04em;
+
+  /*  -------------------------------------------------------------------------- */
+  /*  8. MOTION */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-duration-instant: 0ms;
+  --p-duration-fast:    120ms;
+  --p-duration-base:    200ms;
+  --p-duration-slow:    320ms;
+
+  --p-ease-out:   cubic-bezier(0.2, 0.6, 0.3, 1);
+  --p-ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --p-ease-in:    cubic-bezier(0.4, 0, 1, 1);
+
+  /*  -------------------------------------------------------------------------- */
+  /*  9. LAYOUT */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-action-bar-h:    44px;
+  --p-header-bar-h:    36px;     /* slimmer than legacy v24 (was 40px) */
+  --p-drawer-w:        360px;    /* validated: drawer width on desktop */
+  --p-sidebar-w:       320px;    /* validated: pinned sidebar width */
+  --p-bottom-sheet-h:  80%;      /* validated: bottom sheet height (was 70%) */
+  --p-panel-min-h:     280px;
+  /*  C2.1.6: lowered from 560px to 420px for embed contexts.
+      The player is meant to live inside a host page; a 560px content area
+      pushed the page far down. 420px is generous enough for transcript
+      and dense index, and consistent across all tabs (content scrolls
+      internally beyond this). */
+  --p-panel-max-h:     420px;
+  --p-overlay-max-w:   40cqw;
+  --p-overlay-padding: var(--p-space-4);
+
+  /*  Z-index scale, intentionally spread out */
+  --p-z-base:    0;
+  --p-z-content: 1;
+  --p-z-overlay: 10;
+  --p-z-tooltip: 50;
+  --p-z-drawer:  100;
+  --p-z-modal:   200;
+  --p-z-toast:   300;
+
+  /*  -------------------------------------------------------------------------- */
+  /*  10. CONTAINER QUERY THRESHOLDS (lot C1) */
+  /*  -------------------------------------------------------------------------- */
+  /*  These are reference values. They cannot be used directly inside */
+  /*  @container queries (CSS limitation), but having them here documents */
+  /*  the breakpoints used across components for consistency. */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-bp-mobile:      700px;     /* below: bottom sheet, language dropdown */
+  --p-bp-compact:     900px;     /* below: tabs in scroll mode (mobile) */
+
+  /*  -------------------------------------------------------------------------- */
+  /*  11. SCROLLBAR (lot C1) */
+  /*  -------------------------------------------------------------------------- */
+  /*  Discreet scrollbars: invisible by default, appear thin on hover. */
+  /*  Apple-style. Only show when content actually overflows. */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-scrollbar-w:           4px;
+  --p-scrollbar-track:       transparent;
+  --p-scrollbar-thumb:       rgba(15, 23, 42, 0.0);     /* invisible default */
+  --p-scrollbar-thumb-hover: rgba(15, 23, 42, 0.25);    /* visible on hover */
+  --p-scrollbar-thumb-active: rgba(15, 23, 42, 0.35);   /* visible on drag */
+
+  /*  -------------------------------------------------------------------------- */
+  /*  12. HOVER OVERLAY GRADIENTS (lot C1) */
+  /*  -------------------------------------------------------------------------- */
+  /*  Used by the YouTube-style hover header on the video stage. */
+  /*  -------------------------------------------------------------------------- */
+
+  --p-overlay-top-gradient:    linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, transparent 100%);
+  --p-overlay-bottom-gradient: linear-gradient(to top,    rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+}
+
+/*  ============================================================================ */
+/*  10. DARK THEME */
+/*  ============================================================================ */
+
+.tv4am-player-root[data-theme="dark"] {
+  --p-surface:          #0F172A;
+  --p-surface-elevated: #1E293B;
+  --p-surface-overlay:  rgba(2, 6, 23, 0.85);
+  --p-surface-modal:    rgba(2, 6, 23, 0.95);
+  --p-surface-scrim:    rgba(0, 0, 0, 0.65);
+
+  --p-text:         #F1F5F9;
+  --p-text-muted:   #94A3B8;
+  --p-text-subtle:  #64748B;
+  --p-text-inverse: #0F172A;
+
+  --p-border:        rgba(255, 255, 255, 0.10);
+  --p-border-strong: rgba(255, 255, 255, 0.20);
+
+  --p-elev-1: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --p-elev-2: 0 4px 12px rgba(0, 0, 0, 0.40);
+  --p-elev-3: 0 12px 32px rgba(0, 0, 0, 0.50);
+
+  --p-scrollbar-thumb-hover:  rgba(255, 255, 255, 0.25);
+  --p-scrollbar-thumb-active: rgba(255, 255, 255, 0.40);
+}
+
+/*  ============================================================================ */
+/*  11. REDUCED MOTION */
+/*  ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tv4am-player-root {
+    --p-duration-fast: 0ms;
+    --p-duration-base: 0ms;
+    --p-duration-slow: 0ms;
+  }
+}
+
+/*  ============================================================================ */
+/*  12. CONTAINER QUERIES SETUP */
+/*  ============================================================================ */
+
+.tv4am-player-root {
+  container-type: inline-size;
+  container-name: tv4am-player;
+}

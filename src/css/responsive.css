@@ -1,0 +1,56 @@
+div.playerFULLiframe {
+	min-width: 100%;
+	width: 100%;
+	padding-bottom: 56.25%; /* 16/9 - 2/3 */
+	position: relative;
+	height: 300px;
+	box-sizing: content-box;
+}
+/* WHO specific rules */
+@media only screen and (max-width: 1127px) {
+	.col-md-9 div.playerFULLiframe,
+	.col-md-8 div.playerFULLiframe,
+	.col-md-6 div.playerFULLiframe {
+		height: 540px;
+	}
+	
+	
+}
+/* WHO specific rules */
+@media only screen and (max-width: 1020px) {
+	.col-md-9 div.playerFULLiframe,
+	.col-md-8 div.playerFULLiframe,
+	.col-md-6 div.playerFULLiframe {
+		height: 300px;
+	}
+	
+}
+
+/* WHO specific rules */
+@media only screen and (max-width: 828px) {
+	.col-md-9 div.playerFULLiframe,
+	.col-md-8 div.playerFULLiframe,
+	.col-md-6 div.playerFULLiframe {
+		height: 540px;
+	}
+}
+
+@media only screen and (max-width: 780px) {
+	div.playerFULLiframe {
+		height: 540px;
+	}
+}
+
+div.iframediv {
+	position: absolute;
+	top: 0; bottom: 0; left: 0; right: 0;
+}
+
+.template_sidebar-marginal #content #primary {
+	width: 96% !important;
+}
+
+
+#PageContent_C014_Col01 {
+	width: 100%;
+}

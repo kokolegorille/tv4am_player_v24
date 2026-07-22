@@ -1,0 +1,164 @@
+/*  ============================================================================ */
+/*  tv4am-player - States (Upcoming / Live / VOD) */
+/*  ============================================================================ */
+/*  */
+/*  PURPOSE */
+/*    Cross-cutting visual treatment for the three event states. Driven by */
+/*    `data-status="upcoming|live|vod"` attribute on .tv4am-layout. */
+/*  */
+/*  ============================================================================ */
+
+/*  Upcoming - countdown overlay on poster */
+.tv4am-upcoming-poster {
+  position: absolute;
+  inset: 0;
+  background: var(--p-surface) center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 4;   /* above the (unmounted) player area */
+
+  /*  C7.1: everything uses the same UI font for a harmonious look. */
+  font-family: var(--p-font-ui);
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(0,0,0,0.42) 0%,
+      rgba(0,0,0,0.68) 100%);
+    z-index: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--p-space-5);
+    padding: var(--p-space-6);
+    max-width: 90%;
+  }
+
+  &__badge {
+    padding: var(--p-space-1) var(--p-space-4);
+    background: var(--p-state-upcoming-soft);
+    color: var(--p-state-upcoming);
+    border: 1px solid var(--p-state-upcoming);
+    border-radius: var(--p-radius-pill);
+    font-family: var(--p-font-ui);
+    font-size: var(--p-text-sm);
+    font-weight: var(--p-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--p-letter-wide);
+  }
+
+  /*  C7.1: title line = "[Titre] débutera dans".
+      Bigger and bolder for legibility from a distance. Same font as the
+      rest. The connector "débutera dans" is slightly lighter so the event
+      title stays the focal point, but same size to keep one harmonious
+      line. */
+  &__title {
+    margin: 0;
+    font-family: var(--p-font-ui);
+    font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+    font-weight: var(--p-weight-semibold);
+    color: #FFFFFF;
+    line-height: var(--p-line-tight);
+    max-width: 760px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  }
+
+  &__title-connector {
+    font-weight: var(--p-weight-regular);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /*  C7.1: countdown bigger, same font, tabular figures so it doesn't
+      jitter as digits change. */
+  &__countdown {
+    font-family: var(--p-font-ui);
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: var(--p-weight-bold, 700);
+    font-variant-numeric: tabular-nums;
+    color: #FFFFFF;
+    line-height: 1;
+    letter-spacing: var(--p-letter-tight);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  &__starting {
+    font-family: var(--p-font-ui);
+    font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+    font-weight: var(--p-weight-semibold);
+    color: #FFFFFF;
+    line-height: var(--p-line-base);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    /* gentle pulse to signal "about to start" */
+    animation: tv4am-upcoming-pulse 1.6s ease-in-out infinite;
+  }
+
+  /*  Legacy hint kept for backward compat if anything still renders it. */
+  &__hint {
+    position: relative;
+    z-index: 1;
+    font-size: var(--p-text-base);
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 320px;
+    line-height: var(--p-line-base);
+  }
+}
+
+@keyframes tv4am-upcoming-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+/*  VOD - resume banner */
+.tv4am-resume-banner {
+  position: absolute;
+  bottom: var(--p-space-12);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--p-space-3) var(--p-space-4);
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  box-shadow: var(--p-elev-2);
+  font-size: var(--p-text-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-3);
+  animation: tv4am-fade-in var(--p-duration-base) var(--p-ease-out);
+
+  &__icon { color: var(--p-text-muted); }
+  &__text { color: var(--p-text); }
+  &__time {
+    color: var(--p-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  &__action {
+    padding: var(--p-space-1) var(--p-space-3);
+    background: var(--p-accent);
+    color: var(--p-text-on-accent);
+    border: none;
+    border-radius: var(--p-radius-md);
+    font-family: inherit;
+    font-size: var(--p-text-xs);
+    font-weight: var(--p-weight-medium);
+    cursor: pointer;
+    transition: background var(--p-duration-fast) var(--p-ease-out);
+
+    &:hover {
+      background: var(--p-accent-hover);
+    }
+  }
+}
+
+@keyframes tv4am-fade-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}

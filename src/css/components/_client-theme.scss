@@ -1,0 +1,90 @@
+/*  ============================================================================
+    tv4am-player - Client Theme (lot C4.1)
+    ============================================================================
+    Centralized client-specific variables for fast rebranding.
+
+    To rebrand the player for a new client, override these CSS variables in
+    your `client_style.css` or by injecting a <style> tag with custom values.
+    No need to touch the player source code.
+
+    Example override for a client with red/black branding:
+
+        :root, .tv4am-player-root {
+          --client-accent: #c0392b;
+          --client-accent-hover: #a52f24;
+          --client-accent-soft: rgba(192, 57, 43, 0.10);
+          --client-surface: #1a1a1a;
+          --client-text: #f0f0f0;
+          --client-text-on-accent: #ffffff;
+        }
+
+    ============================================================================
+    PRIMARY (most likely to change per client)
+    ============================================================================ */
+
+.tv4am-player-root {
+  /*  Brand accent - the primary color used for active states, buttons,
+      links, and highlights. */
+  --client-accent:               var(--p-accent);
+  --client-accent-hover:         var(--p-accent-hover);
+  --client-accent-soft:          var(--p-accent-soft);
+  --client-text-on-accent:       var(--p-text-on-accent);
+
+  /*  Surfaces (backgrounds) */
+  --client-surface:              var(--p-surface);            /* main panel bg */
+  --client-surface-elevated:     var(--p-surface-elevated);   /* secondary panels, search bars */
+
+  /*  Text colors */
+  --client-text:                 var(--p-text);               /* primary body */
+  --client-text-muted:           var(--p-text-muted);         /* secondary */
+  --client-text-subtle:          var(--p-text-subtle);        /* tertiary, disabled */
+
+  /*  Borders */
+  --client-border:               var(--p-border);
+  --client-border-strong:        var(--p-border-strong);
+
+  /*  ============================================================================
+      SECONDARY (rarely changed; status colors and file-type badges)
+      ============================================================================ */
+
+  /*  Status indicators */
+  --client-status-live:          #DC2626;   /* live red */
+  --client-status-upcoming:      #2563EB;   /* upcoming blue */
+  --client-status-replay:        var(--client-text-muted);
+
+  /*  Document type badges (DocumentsV24) */
+  --client-doc-pdf:              #DC2626;   /* PDF red */
+  --client-doc-doc:              #2563EB;   /* Word blue */
+  --client-doc-xls:              #16A34A;   /* Excel green */
+  --client-doc-ppt:              #EA580C;   /* PowerPoint orange */
+  --client-doc-img:              #9333EA;   /* image purple */
+  --client-doc-zip:              #78716C;   /* archive stone */
+  --client-doc-video:            #0891B2;   /* video cyan */
+  --client-doc-audio:            #0891B2;   /* audio cyan (same as video) */
+  --client-doc-txt:              #6B7280;   /* text gray */
+  --client-doc-link:             var(--client-text-muted);
+
+  /*  Glass overlay (used by CameraIndicator badge - sits over video) */
+  --client-glass-bg:             rgba(15, 23, 42, 0.78);
+  --client-glass-text:           #F1F5F9;
+}
+
+/*  ============================================================================
+    Dark theme overrides
+    The dark theme is auto-activated via [data-theme="dark"] on player-root.
+    Most --client-* variables already cascade from --p-* tokens which have
+    dark variants, but these explicit overrides ensure status colors stay
+    legible on dark surfaces.
+    ============================================================================ */
+
+.tv4am-player-root[data-theme="dark"] {
+  --client-doc-pdf:              #EF4444;
+  --client-doc-doc:              #3B82F6;
+  --client-doc-xls:              #22C55E;
+  --client-doc-ppt:              #F97316;
+  --client-doc-img:              #A855F7;
+  --client-doc-zip:              #A8A29E;
+  --client-doc-video:            #06B6D4;
+  --client-doc-audio:            #06B6D4;
+  --client-doc-txt:              #9CA3AF;
+}

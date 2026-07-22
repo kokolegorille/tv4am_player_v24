@@ -1,0 +1,251 @@
+/*  ============================================================================ */
+/*  tv4am-player - DisclaimerBar (v24, lot C1.5) */
+/*  ============================================================================ */
+/*  */
+/*  CHANGE IN LOT C1.5 */
+/*    - Added .tv4am-disclaimer__measure: an OUT-OF-FLOW node used purely to */
+/*      measure the natural text width. It is absolutely positioned, hidden, */
+/*      nowrap, and never affects layout - this is what breaks the flicker */
+/*      loop from C1.4. */
+/*    - Width @media removed; only @container remains. */
+/*  */
+/*  ============================================================================ */
+
+.tv4am-disclaimer {
+  position: relative;            /* anchor for the absolute measurement node */
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+  /*  C1.6: NO overflow:hidden here. The popover is a child and opens upward
+      (bottom:100%); overflow:hidden was clipping it to a thin grey sliver.
+      Inline text truncation is handled by .tv4am-disclaimer__text itself. */
+}
+
+/*  Out-of-flow measurement node - invisible, never affects layout. */
+.tv4am-disclaimer__measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: var(--p-text-xs);
+  font-style: italic;
+  /*  Must match the inline text typography so the measured width is accurate. */
+  font-family: inherit;
+  font-weight: var(--p-weight-regular);
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  INLINE MODE */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-disclaimer--inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-1);
+  padding: 0 var(--p-space-2);
+  color: var(--p-text-muted);
+  font-size: var(--p-text-xs);
+  font-style: italic;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+
+  .tv4am-disclaimer__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    color: var(--p-text-subtle);
+    svg { width: 14px; height: 14px; }
+  }
+
+  .tv4am-disclaimer__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  POPOVER MODE (opens upward) */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-disclaimer--popover {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.tv4am-disclaimer__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-1);
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-pill);
+  color: var(--p-text-muted);
+  font-family: inherit;
+  font-size: var(--p-text-xs);
+  font-weight: var(--p-weight-medium);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: var(--p-letter-wide);
+  white-space: nowrap;
+  transition: background var(--p-duration-fast) var(--p-ease-out),
+              color var(--p-duration-fast) var(--p-ease-out),
+              border-color var(--p-duration-fast) var(--p-ease-out);
+
+  svg { width: 14px; height: 14px; }
+
+  &:hover {
+    background: var(--p-accent-soft);
+    border-color: var(--p-border-strong);
+    color: var(--p-text);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--p-accent-soft);
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+}
+
+.tv4am-disclaimer__trigger-label {
+  font-size: var(--p-text-xs);
+}
+
+.tv4am-disclaimer__popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  top: auto;
+  left: 0;
+  width: min(420px, 90cqw);
+  max-height: 360px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  box-shadow: var(--p-elev-3);
+  z-index: var(--p-z-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: tv4am-disclaimer-pop var(--p-duration-fast) var(--p-ease-out);
+}
+
+@keyframes tv4am-disclaimer-pop {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tv4am-disclaimer__popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--p-space-3) var(--p-space-4);
+  border-bottom: 1px solid var(--p-border);
+  font-weight: var(--p-weight-semibold);
+  font-size: var(--p-text-sm);
+  color: var(--p-text);
+  flex-shrink: 0;
+}
+
+.tv4am-disclaimer__popover-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-sm);
+  color: var(--p-text-muted);
+  cursor: pointer;
+
+  svg { width: 14px; height: 14px; }
+
+  &:hover {
+    background: var(--p-accent-soft);
+    color: var(--p-text);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+}
+
+.tv4am-disclaimer__popover-body {
+  padding: var(--p-space-4);
+  overflow-y: auto;
+  font-size: var(--p-text-sm);
+  line-height: var(--p-line-loose);
+  color: var(--p-text);
+
+  p {
+    margin: 0 0 var(--p-space-3);
+    &:last-child { margin-bottom: 0; }
+  }
+
+  h1, h2, h3 {
+    margin: var(--p-space-3) 0 var(--p-space-2);
+    font-weight: var(--p-weight-semibold);
+    line-height: var(--p-line-tight);
+    color: var(--p-text);
+  }
+
+  h1 { font-size: var(--p-text-lg); }
+  h2 { font-size: var(--p-text-base); }
+  h3 { font-size: var(--p-text-sm); }
+
+  ul, ol { margin: 0 0 var(--p-space-3) var(--p-space-5); }
+  a { color: var(--p-accent); text-decoration: underline; }
+
+  code {
+    background: var(--p-surface-elevated);
+    padding: 1px 4px;
+    border-radius: var(--p-radius-xs);
+    font-size: var(--p-text-xs);
+  }
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Compact: hide the trigger label (icon only) - pure @container */
+/*  ---------------------------------------------------------------------------- */
+
+@container tv4am-player (max-width: 600px) {
+  .tv4am-disclaimer__trigger-label { display: none; }
+}
+
+/*  ============================================================================ */
+/*  C8.2 (mobile) - popover ancré sur la BARRE, plus jamais coupé à droite.      */
+/*  Cause: le popover était positionné left:0 par rapport au petit wrapper du   */
+/*  bouton ⓘ (.tv4am-disclaimer--popover, position:relative). Sur mobile, un    */
+/*  popover de min(420px, 90cqw) partant de la position du bouton débordait à   */
+/*  droite du player -> texte coupé. En compact, on rend le wrapper `static`:   */
+/*  le popover se positionne alors par rapport à la barre entière              */
+/*  (.tv4am-disclaimer, position:relative, pleine largeur) et occupe toute la  */
+/*  largeur disponible avec une marge de 8px de chaque côté.                    */
+/*  ============================================================================ */
+@container tv4am-player (max-width: 700px) {
+  .tv4am-disclaimer--popover {
+    position: static;
+  }
+  .tv4am-disclaimer__popover {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+    max-height: min(300px, 60cqh);
+  }
+}

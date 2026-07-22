@@ -1,0 +1,51 @@
+/*  ============================================================================ */
+/*  tv4am-player - CameraIndicator (lot C3.1.3) */
+/*  Inline pill in the top-right header bar meta cluster, sitting just before */
+/*  the status badge (LIVE / REPLAY / UPCOMING). Visually consistent with the */
+/*  other meta pills (status, quality, date). */
+/*  Was a floating bottom-left badge in C3.1; relocated per UX feedback. */
+/*  ============================================================================ */
+
+.tv4am-camera-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: var(--client-glass-bg, rgba(15, 23, 42, 0.78));
+  color: var(--client-glass-text, #F1F5F9);
+  border-radius: var(--p-radius-sm);
+  font-family: var(--p-font-ui);
+  font-size: 11px;
+  font-weight: var(--p-weight-medium);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  user-select: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  /*  Always visible when rendered (the parent CameraIndicator React
+      component handles the conditional rendering: it returns null when
+      < 2 cameras, so no need to hide via CSS). */
+
+  svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+    opacity: 0.9;
+  }
+}
+
+.tv4am-camera-indicator__label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*  On very narrow containers, hide the label and keep only the icon
+    to save horizontal room next to status badge + quality + date. */
+@container tv4am-player (max-width: 600px) {
+  .tv4am-camera-indicator__label {
+    display: none;
+  }
+}

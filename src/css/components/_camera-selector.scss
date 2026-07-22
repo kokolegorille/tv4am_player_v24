@@ -1,0 +1,175 @@
+/*  ============================================================================ */
+/*  tv4am-player - CameraSelectorV24 (lot C3.1) */
+/*  Action-bar trigger + upward dropdown, visually consistent with the */
+/*  language dropdown. */
+/*  ============================================================================ */
+
+.tv4am-camera-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--p-font-ui);
+}
+
+.tv4am-camera-selector__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--p-radius-sm);
+  color: var(--p-text);
+  font-family: inherit;
+  font-size: var(--p-text-sm);
+  cursor: pointer;
+  transition: background var(--p-duration-fast) var(--p-ease-out),
+              border-color var(--p-duration-fast) var(--p-ease-out);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  &:hover {
+    background: var(--p-accent-soft);
+    border-color: var(--p-border);
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--p-accent-soft);
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+}
+
+.tv4am-camera-selector__current {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--p-weight-medium);
+}
+
+.tv4am-camera-selector__chevron {
+  width: 12px !important;
+  height: 12px !important;
+  opacity: 0.6;
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Dropdown menu - opens UPWARD over the video area */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-camera-selector__menu {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  top: auto;
+  right: 0;            /* anchor to the trigger right edge */
+  min-width: 200px;
+  max-width: 280px;
+  margin: 0;
+  padding: var(--p-space-1);
+  list-style: none;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  box-shadow: var(--p-elev-3);
+  z-index: var(--p-z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+
+  color: var(--p-text);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity var(--p-duration-fast) var(--p-ease-out),
+              transform var(--p-duration-fast) var(--p-ease-out),
+              visibility 0s linear var(--p-duration-fast);
+
+  &[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity var(--p-duration-fast) var(--p-ease-out),
+                transform var(--p-duration-fast) var(--p-ease-out);
+  }
+}
+
+.tv4am-camera-selector__option {
+  width: 100%;
+  padding: var(--p-space-2) var(--p-space-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--p-radius-sm);
+  /*  Defensive explicit color (same pattern as C2.1.1 fix for the lang
+      dropdown in RTL contexts). */
+  color: var(--p-text) !important;
+  font-family: inherit;
+  font-size: var(--p-text-sm);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-3);
+
+  &:hover {
+    background: var(--p-accent-soft);
+  }
+
+  &--active {
+    background: var(--p-accent-soft);
+    color: var(--p-accent) !important;
+    font-weight: var(--p-weight-medium);
+  }
+
+  &--active::after {
+    content: "✓";
+    color: var(--p-accent);
+    font-weight: var(--p-weight-semibold);
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+}
+
+.tv4am-camera-selector__option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*  RTL: anchor menu on the left, mirror option flex direction so the
+    checkmark sits on the leading edge. Mirrors the lang dropdown rules. */
+[dir="rtl"] {
+  .tv4am-camera-selector__menu {
+    left: 0;
+    right: auto;
+  }
+  .tv4am-camera-selector__option {
+    text-align: right;
+    flex-direction: row-reverse;
+  }
+}
+
+/*  Compact mode: hide the label text on very narrow embeds, keep just icon. */
+@container tv4am-player (max-width: 600px) {
+  .tv4am-camera-selector__current {
+    display: none;
+  }
+}

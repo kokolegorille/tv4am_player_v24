@@ -1,0 +1,42 @@
+/*  ============================================================================ */
+/*  tv4am-player - ErrorBoundary fallback (lot C4.2) */
+/*  Minimal, neutral fallback shown when a component subtree has crashed. */
+/*  ============================================================================ */
+
+.tv4am-error-boundary {
+  padding: var(--p-space-6) var(--p-space-4);
+  text-align: center;
+  background: var(--client-surface-elevated, var(--p-surface-elevated));
+  border: 1px solid var(--client-border, var(--p-border));
+  border-radius: var(--p-radius-md);
+  margin: var(--p-space-3);
+  font-family: var(--p-font-ui);
+}
+
+.tv4am-error-boundary__message {
+  margin: 0 0 var(--p-space-3);
+  color: var(--client-text-muted, var(--p-text-muted));
+  font-size: var(--p-text-sm);
+}
+
+.tv4am-error-boundary__retry {
+  padding: 6px 14px;
+  background: var(--client-accent, var(--p-accent));
+  color: var(--client-text-on-accent, var(--p-text-on-accent));
+  border: 0;
+  border-radius: var(--p-radius-sm);
+  font-family: inherit;
+  font-size: var(--p-text-sm);
+  font-weight: var(--p-weight-medium);
+  cursor: pointer;
+  transition: background var(--p-duration-fast) var(--p-ease-out);
+
+  &:hover {
+    background: var(--client-accent-hover, var(--p-accent-hover));
+  }
+
+  &:focus-visible {
+    outline: var(--p-focus-width) solid var(--p-focus-ring);
+    outline-offset: var(--p-focus-offset);
+  }
+}

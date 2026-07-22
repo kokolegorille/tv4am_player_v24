@@ -1,0 +1,105 @@
+/*  ============================================================================ */
+/*  tv4am-player - Fonts (Inter) */
+/*  ============================================================================ */
+/*  */
+/*  PURPOSE */
+/*    Loads the Inter UI font used across the v24 player. */
+/*  */
+/*  WHY ABSOLUTE HTTPS URLS (not relative paths) */
+/*    Using a path like "/v24/fonts/Inter.woff2" makes webpack try to resolve */
+/*    the file at BUILD TIME from the local filesystem - which fails when the */
+/*    fonts live on a remote S3 bucket. Using a fully-qualified HTTPS URL */
+/*    bypasses webpack's module resolver entirely: the URL is left as-is in */
+/*    the compiled CSS, and the BROWSER fetches the file at RUNTIME. */
+/*  */
+/*    Consequences: */
+/*      - Build never fails because of missing font files. */
+/*      - In local dev, if the S3 file is not yet uploaded, the browser will */
+/*        log a 404 and fall back to the system font stack defined below. */
+/*        That is acceptable for layout validation. */
+/*      - In production, the same URL works as long as the .woff2 is on S3. */
+/*  */
+/*  WHY INTER */
+/*    - Designed specifically for screen UIs. */
+/*    - Free under SIL Open Font License. */
+/*    - Renders identically across macOS, Windows, Linux. */
+/*    - 150+ language coverage including Cyrillic, Greek, Vietnamese. */
+/*    - Variable font: a single woff2 file replaces 9 weight variants. */
+/*  */
+/*  SELF-HOSTING (PRODUCTION) */
+/*    We self-host the font files on S3 alongside the player JS bundle. */
+/*    Reasons: */
+/*      1. Privacy: clients with strict requirements (banks, NGOs) do not */
+/*         allow third-party font calls. Loading from Google Fonts is now */
+/*         ruled illegal in Germany (LG Munchen I, 2022). */
+/*      2. Performance: avoids a DNS round-trip to fonts.googleapis.com. */
+/*      3. Stability: independence from third-party CDN availability. */
+/*  */
+/*    Production paths: */
+/*      https://player.4am.ch/v24/fonts/Inter-roman.var.woff2 */
+/*      https://player.4am.ch/v24/fonts/Inter-italic.var.woff2 */
+/*  */
+/*  HOW TO PROVIDE THE FILES (one-time setup) */
+/*    1. Download the latest stable Inter release: */
+/*       https://github.com/rsms/inter/releases */
+/*       Look for "Inter-Web.zip" (filename varies between versions). */
+/*    2. Extract `InterVariable.woff2` and rename it `Inter-roman.var.woff2`. */
+/*    3. Extract `InterVariable-Italic.woff2` (optional) and rename it */
+/*       `Inter-italic.var.woff2`. */
+/*    4. Upload both files to S3 at `s3://player.4am.ch/v24/fonts/`. */
+/*    5. Verify accessibility: */
+/*       curl -I https://player.4am.ch/v24/fonts/Inter-roman.var.woff2 */
+/*       Expected: HTTP 200 with Content-Type: font/woff2 */
+/*       Cache-Control header recommended: `public, max-age=31536000, immutable` */
+/*  */
+/*  LOCAL DEV WITHOUT S3 ACCESS */
+/*    Two options if you want Inter rendered locally before deploying to S3: */
+/*      A. Upload the files to S3 once (they will work for both local dev */
+/*         and prod, since the URL is absolute). RECOMMENDED. */
+/*      B. Download Inter, drop the woff2 files into `static/fonts/`, then */
+/*         change the URLs below to relative paths and add a copy rule in */
+/*         webpack to publish them. More work, no real benefit over option A. */
+/*  */
+/*  FALLBACKS */
+/*    If Inter fails to load (404, network error, blocked CDN), the */
+/*    `--p-font-ui` token defined in tokens.scss falls back to system fonts: */
+/*      system-ui -> -apple-system -> Segoe UI -> Helvetica Neue -> Arial */
+/*    Visually close enough to avoid layout shift. */
+/*  */
+/*  ============================================================================ */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://player.4am.ch/v24/fonts/Inter-roman.var.woff2") format("woff2-variations"),
+       url("https://player.4am.ch/v24/fonts/Inter-roman.var.woff2") format("woff2");
+  font-named-instance: "Regular";
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://player.4am.ch/v24/fonts/Inter-italic.var.woff2") format("woff2-variations"),
+       url("https://player.4am.ch/v24/fonts/Inter-italic.var.woff2") format("woff2");
+  font-named-instance: "Italic";
+}
+
+/*  ---------------------------------------------------------------------------- */
+/*  Default font assignment for the player root. */
+/*  ---------------------------------------------------------------------------- */
+
+.tv4am-player-root {
+  font-family: var(--p-font-ui);
+  font-feature-settings: "cv11" on, "ss01" on, "ss03" on;
+  /*  cv11: single-storey 'a' (more legible at small sizes) */
+  /*  ss01: open digits (clearer 0/O distinction) */
+  /*  ss03: lower-case 'l' with curl (clearer l/I distinction) */
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
