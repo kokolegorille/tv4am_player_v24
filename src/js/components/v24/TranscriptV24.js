@@ -164,9 +164,27 @@ const TranscriptV24 = () => {
     useEffect(() => {
         if (!autoScroll) return
         if (!activeRef.current || !listRef.current) return
-        /* Use scrollIntoView with nearest block to avoid pulling the panel about */
+        /* C8.13 FIX PROD: scrollIntoView (meme avec block:"nearest") fait
+           defiler TOUS les ancetres scrollables - donc la PAGE entiere
+           quand la ligne active est hors du viewport: le spectateur qui
+           regarde la video etait ramene de force vers le transcript.
+           Remplace par un scrollTop manuel sur le SEUL conteneur du
+           transcript (listRef): mathematiquement, rien d'autre ne peut
+           bouger. */
         try {
-            activeRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" })
+            const list = listRef.current
+            const line = activeRef.current
+            const lineTop = line.offsetTop - list.offsetTop
+            const lineBottom = lineTop + line.offsetHeight
+            const viewTop = list.scrollTop
+            const viewBottom = viewTop + list.clientHeight
+            /* ne scrolle que si la ligne sort de la zone visible (equivalent
+               de block:"nearest", mais confine au conteneur) */
+            if (lineTop < viewTop) {
+                list.scrollTo({ top: lineTop, behavior: "smooth" })
+            } else if (lineBottom > viewBottom) {
+                list.scrollTo({ top: lineBottom - list.clientHeight, behavior: "smooth" })
+            }
         } catch (_) {
             /* ignore */
         }

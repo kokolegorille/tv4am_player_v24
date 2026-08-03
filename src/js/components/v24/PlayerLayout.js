@@ -119,9 +119,26 @@ const PlayerLayout = (props) => {
         return undefined
     })
 
+    /* C8.14: true des que l'utilisateur choisit un onglet manuellement.
+       Empeche l'auto-pick d'ecraser ce choix ; remis a false au changement
+       d'element (nouvel auto). */
+    const userPickedRef = useRef(false)
+
     const handleAutoDefaultTabPicked = useCallback((tabKey) => {
-        if (panelTab === undefined) setPanelTab(tabKey || null)
-    }, [panelTab])
+        /* C8.14 FIX: au TOUT premier chargement, les onglets dependant de
+           donnees asynchrones (transcript via WebSocket) ne sont pas encore
+           dans visibleTabs quand l'auto-pick s'execute la 1re fois. Avant,
+           on figeait panelTab (a `null` ou au 1er onglet deja present) ->
+           l'auto-pick ne se re-declenchait plus (il exige activeTab ===
+           undefined) et le transcript n'apparaissait qu'apres un clic.
+           Desormais: tant que l'utilisateur n'a PAS choisi manuellement
+           (userPickedRef=false) et qu'on est en mode auto, on laisse
+           l'auto-pick suivre le 1er onglet disponible, y compris quand la
+           liste se peuple apres coup. Un vrai onglet doit etre trouve
+           (tabKey non vide) pour figer quoi que ce soit. */
+        if (userPickedRef.current) return
+        if (tabKey) setPanelTab((current) => current === tabKey ? current : tabKey)
+    }, [])
 
     /* C7.2: when the current element changes AND the panel is in "auto"
        mode, reset panelTab to undefined so the auto mechanism re-picks the
@@ -137,15 +154,22 @@ const PlayerLayout = (props) => {
         if (prevElementIdRef.current === elementId) return
         prevElementIdRef.current = elementId
         if (features.context_panel_default === "auto") {
+            userPickedRef.current = false
             setPanelTab(undefined)
         }
     }, [elementId, features.context_panel_default])
 
     const togglePanelTab = useCallback((tab) => {
+        userPickedRef.current = true
         setPanelTab((current) => current === tab ? null : tab)
     }, [])
 
-    const closePanel = useCallback(() => setPanelTab(null), [])
+    const closePanel = useCallback(() => {
+        /* C8.15: fermer = choix explicite; l'auto-pick ne doit pas rouvrir
+           le panneau quand un onglet asynchrone (transcript) arrive apres. */
+        userPickedRef.current = true
+        setPanelTab(null)
+    }, [])
 
     /*  ----- THEATER MODE --------------------------------------------------- */
 

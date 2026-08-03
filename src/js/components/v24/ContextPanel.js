@@ -237,13 +237,22 @@ const ContextPanel = ({ activeTab, onChangeTab, onClose, features, status, onAut
     )
 
     useEffect(() => {
+        /* C8.15: en mode auto, on signale le PREMIER onglet de la liste a
+           CHAQUE evolution de visibleTabs (pas seulement quand activeTab est
+           undefined). Raison: en live, l'onglet transcript depend de donnees
+           asynchrones (WebSocket/captions). Au 1er render il peut etre absent
+           alors que Speakers (donnees synchrones) est deja la -> l'ancienne
+           garde `activeTab === undefined` figeait Speakers. Desormais quand
+           transcript arrive et repasse en tete de visibleTabs, on le
+           re-signale. PlayerLayout ignore ce signal si l'utilisateur a
+           choisi manuellement (userPickedRef) — donc aucun risque d'ecraser
+           un clic. */
         if (typeof onAutoDefaultTabPicked === "function" &&
-            features.context_panel_default === "auto" &&
-            activeTab === undefined) {
+            features.context_panel_default === "auto") {
             const picked = pickAutoDefaultTab(status, visibleTabs)
             onAutoDefaultTabPicked(picked)
         }
-    }, [features.context_panel_default, status, visibleTabs, activeTab, onAutoDefaultTabPicked])
+    }, [features.context_panel_default, status, visibleTabs, onAutoDefaultTabPicked])
 
     if (visibleTabs.length === 0) return null
     if (features.context_panel_visible === false) return null
